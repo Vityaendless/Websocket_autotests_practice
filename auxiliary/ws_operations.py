@@ -7,6 +7,7 @@ class WS:
 
     async def connect(self, url):
         self.conn = await websockets.connect(url)
+        print("STATE:", self.conn.state)
 
     async def send(self, msg):
         await self.conn.send(msg)
