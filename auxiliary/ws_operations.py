@@ -1,4 +1,7 @@
 import websockets
+import asyncio
+
+from auxiliary.helpers.assertions.basic_assertions import BasicAssertions
 
 
 class WS:
@@ -17,3 +20,11 @@ class WS:
 
     async def close(self):
         await self.conn.close()
+
+    async def wait_for_data(self):
+        timeout = 5
+        try:
+            msg = await asyncio.wait_for(self.recv(), timeout=timeout)
+            return msg
+        except asyncio.TimeoutError:
+            BasicAssertions.fail_method(f"Don't get success subscription message for {timeout} seconds")

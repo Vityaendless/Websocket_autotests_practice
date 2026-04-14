@@ -5,6 +5,7 @@ from auxiliary.urls import BaseUrls
 from auxiliary.automator import Automator
 from auxiliary.helpers.schemas import schemas
 from auxiliary.helpers.data.markets import MARKETS
+from auxiliary.helpers.data.invalid_jsons import INVALID_JSONS
 
 
 @pytest.fixture(scope="function")
@@ -23,4 +24,9 @@ def get_schemas():
 
 @pytest.fixture(scope="session", params=random.sample(MARKETS, 5))
 def market(request):
+    yield request.param
+
+
+@pytest.fixture(scope="session", params=INVALID_JSONS)
+def invalid_json(request):
     yield request.param

@@ -5,6 +5,8 @@ import asyncio
 from auxiliary.helpers.schemas import Schema
 from auxiliary.helpers.assertions import BasicAssertions
 from auxiliary.helpers.constants.channel_types import ChannelTypes
+from auxiliary.helpers.data.markets import MARKETS
+from auxiliary.helpers.data.invalid_jsons import INVALID_JSONS
 
 
 class TestSubscribe:
@@ -13,44 +15,62 @@ class TestSubscribe:
     async def test_success_subscribe_order_book(self, automator, get_ws_url, get_schemas, market):
         channel = ChannelTypes.ORDER_BOOK + market
         await automator.ws.connect(get_ws_url)
-        BasicAssertions.check_equal(automator.ws.conn.state.name, "OPEN")
-        await automator.ws.send(json.dumps({
-            "event": "bts:subscribe",
-            "data": {
-                "channel": channel
-            }
-        }))
         try:
-            msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
-        except asyncio.TimeoutError:
-            assert False, "Don't get success subscription message for 5 seconds"
-        Schema.validate_schema(msg, get_schemas["subscribe_success_schema"])
-        BasicAssertions.check_equal(json.loads(msg)["channel"], channel)
-        await automator.ws.close()
-        BasicAssertions.check_equal(automator.ws.conn.state.name, "CLOSED")
+            BasicAssertions.check_equal(automator.ws.conn.state.name, "OPEN")
+            await automator.ws.send(json.dumps({
+                "event": "bts:subscribe",
+                "data": {
+                    "channel": channel
+                }
+            }))
+            msg = await automator.ws.wait_for_data()
+            Schema.validate_schema(msg, get_schemas["subscribe_success_schema"])
+            data = json.loads(msg)
+            BasicAssertions.check_equal(data["event"], "bts:subscription_succeeded")
+            BasicAssertions.check_equal(data["channel"], channel)
+        finally:
+            await automator.ws.close()
+            BasicAssertions.check_equal(automator.ws.conn.state.name, "CLOSED")
 
     @pytest.mark.asyncio
     async def test_check_success_order_book_data(self, automator, get_ws_url, get_schemas, market):
         channel = ChannelTypes.ORDER_BOOK + market
         await automator.ws.connect(get_ws_url)
-        await automator.ws.send(json.dumps({
-            "event": "bts:subscribe",
-            "data": {
-                "channel": channel
-            }
-        }))
-        messages = []
-        for _ in range(5):
-            try:
-                msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
-                messages.append(msg)
-            except asyncio.TimeoutError:
-                print("There's only subscription, without any data")
-                break
-        if len(messages) > 1:
+        try:
+            await automator.ws.send(json.dumps({
+                "event": "bts:subscribe",
+                "data": {
+                    "channel": channel
+                }
+            }))
+            messages = []
+            for _ in range(5):
+                try:
+                    msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
+                    messages.append(msg)
+                except asyncio.TimeoutError:
+                    print("There's only subscription, without any data")
+                    break
+            assert len(messages) > 1, f'No data: {messages}'
             for message in messages[1:]:
                 Schema.validate_schema(message, get_schemas["subscribe_data_schema"])
-                BasicAssertions.check_equal(json.loads(message)["channel"], channel)
-        else:
-            assert False, f'No data: {messages}'
-        await automator.ws.close()
+                data = json.loads(message)
+                BasicAssertions.check_equal(data["channel"], channel)
+                BasicAssertions.check_equal(data["event"], "data")
+        finally:
+            await automator.ws.close()
+
+    @pytest.mark.asyncio
+    async def test_invalid_json_order_book(self, automator, get_ws_url, get_schemas, invalid_json):
+        channel = ChannelTypes.ORDER_BOOK + MARKETS[0]
+        await automator.ws.connect(get_ws_url)
+        try:
+            await automator.ws.send(invalid_json.replace("$CHANNEL", channel))
+            msg = await automator.ws.wait_for_data()
+            Schema.validate_schema(msg, get_schemas["invalid_json_schema"])
+            data = json.loads(msg)
+            BasicAssertions.check_equal(data["event"], "bts:error")
+            BasicAssertions.check_equal(data["data"]["message"], "Incorrect JSON format.")
+            BasicAssertions.check_not_equal(data["channel"], channel)
+        finally:
+            await automator.ws.close()

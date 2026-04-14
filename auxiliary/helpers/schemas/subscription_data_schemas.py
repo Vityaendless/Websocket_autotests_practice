@@ -38,9 +38,9 @@ class SubscribitionDataSchema(Schema):
                     "type": "string"
                 },
                 "event": {
-                    "type": "string",
-                    "const": "data"
+                    "type": "string"
                 }
             },
+            "additionalProperties": False,
             "required": ["data", "channel", "event"]
         }

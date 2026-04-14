@@ -9,8 +9,7 @@ class SubscribitionSucceededSchema(Schema):
             "type": "object",
             "properties": {
                 "event": {
-                    "type": "string",
-                    "const": "bts:subscription_succeeded"
+                    "type": "string"
                 },
                 "channel": {
                     "type": "string"
@@ -20,5 +19,6 @@ class SubscribitionSucceededSchema(Schema):
                     "const": {}
                 }
             },
+            "additionalProperties": False,
             "required": ["event", "channel", "data"]
         }
