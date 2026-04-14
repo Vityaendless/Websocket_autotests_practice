@@ -5,7 +5,7 @@ from auxiliary.urls import BaseUrls
 from auxiliary.automator import Automator
 from auxiliary.helpers.schemas import schemas
 from auxiliary.helpers.data.markets import MARKETS
-from auxiliary.helpers.data.invalid_jsons import INVALID_JSONS
+from auxiliary.helpers.data.wrong_jsons import INVALID_JSONS, BAD_SUBSCRIPTION, INVALID_CHANNEL
 
 
 @pytest.fixture(scope="function")
@@ -29,4 +29,14 @@ def market(request):
 
 @pytest.fixture(scope="session", params=INVALID_JSONS)
 def invalid_json(request):
+    yield request.param
+
+
+@pytest.fixture(scope="session", params=BAD_SUBSCRIPTION)
+def bad_subscription(request):
+    yield request.param
+
+
+@pytest.fixture(scope="session", params=INVALID_CHANNEL)
+def invalid_channel(request):
     yield request.param

@@ -6,7 +6,6 @@ from auxiliary.helpers.schemas import Schema
 from auxiliary.helpers.assertions import BasicAssertions
 from auxiliary.helpers.constants.channel_types import ChannelTypes
 from auxiliary.helpers.data.markets import MARKETS
-from auxiliary.helpers.data.invalid_jsons import INVALID_JSONS
 
 
 class TestSubscribe:
@@ -67,10 +66,38 @@ class TestSubscribe:
         try:
             await automator.ws.send(invalid_json.replace("$CHANNEL", channel))
             msg = await automator.ws.wait_for_data()
-            Schema.validate_schema(msg, get_schemas["invalid_json_schema"])
+            Schema.validate_schema(msg, get_schemas["wrong_json_schema"])
             data = json.loads(msg)
             BasicAssertions.check_equal(data["event"], "bts:error")
             BasicAssertions.check_equal(data["data"]["message"], "Incorrect JSON format.")
             BasicAssertions.check_not_equal(data["channel"], channel)
+        finally:
+            await automator.ws.close()
+
+    @pytest.mark.asyncio
+    async def test_bad_subscription_order_book(self, automator, get_ws_url, get_schemas, bad_subscription):
+        await automator.ws.connect(get_ws_url)
+        try:
+            await automator.ws.send(bad_subscription)
+            msg = await automator.ws.wait_for_data()
+            Schema.validate_schema(msg, get_schemas["wrong_json_schema"])
+            data = json.loads(msg)
+            BasicAssertions.check_equal(data["event"], "bts:error")
+            BasicAssertions.check_equal(data["data"]["message"], "Bad subscription string.")
+            BasicAssertions.check_equal(data["channel"], "")
+        finally:
+            await automator.ws.close()
+
+    @pytest.mark.asyncio
+    async def test_bad_subscription_order_book(self, automator, get_ws_url, get_schemas, invalid_channel):
+        await automator.ws.connect(get_ws_url)
+        try:
+            await automator.ws.send(invalid_channel)
+            msg = await automator.ws.wait_for_data()
+            Schema.validate_schema(msg, get_schemas["wrong_json_schema"])
+            data = json.loads(msg)
+            BasicAssertions.check_equal(data["event"], "bts:error")
+            BasicAssertions.check_equal(data["data"]["message"], "Invalid channel provided.")
+            BasicAssertions.check_equal(data["channel"], "")
         finally:
             await automator.ws.close()

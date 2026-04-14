@@ -1,7 +1,7 @@
 from auxiliary.helpers.schemas import Schema
 
 
-class InvalidJsonSchema(Schema):
+class WrongJsonSchema(Schema):
 
     def __init__(self):
         super().__init__()
