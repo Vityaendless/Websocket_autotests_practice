@@ -4,18 +4,19 @@ import asyncio
 
 from auxiliary.helpers.schemas import Schema
 from auxiliary.helpers.assertions import BasicAssertions
-from auxiliary.helpers.constants.channel_types import ChannelTypes, EventStatus, EventName
+from auxiliary.helpers.constants.channel_info import ChannelTypes, EventStatus, EventName
+from auxiliary.helpers.constants.connection_info import Connection
 from auxiliary.helpers.data.markets import MARKETS
 
 
-class TestSubscribe:
+class TestSubscribeOrderBook:
 
     @pytest.mark.asyncio
     async def test_success_subscribe_order_book(self, automator, get_ws_url, get_schemas, market):
         channel = ChannelTypes.ORDER_BOOK + market
         await automator.ws.connect(get_ws_url)
         try:
-            BasicAssertions.check_equal(automator.ws.conn.state.name, "OPEN")
+            BasicAssertions.check_equal(automator.ws.conn.state.name, Connection.OPEN)
             await automator.ws.send(json.dumps({
                 "event": EventName.SUBSCRIBE,
                 "data": {
@@ -29,7 +30,7 @@ class TestSubscribe:
             BasicAssertions.check_equal(data["channel"], channel)
         finally:
             await automator.ws.close()
-            BasicAssertions.check_equal(automator.ws.conn.state.name, "CLOSED")
+            BasicAssertions.check_equal(automator.ws.conn.state.name, Connection.CLOSED)
 
     @pytest.mark.asyncio
     async def test_check_success_order_book_data(self, automator, get_ws_url, get_schemas, market):
@@ -52,7 +53,7 @@ class TestSubscribe:
                     break
             assert len(messages) > 1, f'No data: {messages}'
             for message in messages[1:]:
-                Schema.validate_schema(message, get_schemas["subscribe_data_schema"])
+                Schema.validate_schema(message, get_schemas["subscribe_order_book_data_schema"])
                 data = json.loads(message)
                 BasicAssertions.check_equal(data["channel"], channel)
                 BasicAssertions.check_equal(data["event"], "data")
@@ -120,5 +121,56 @@ class TestSubscribe:
             data = json.loads(messages[0])
             BasicAssertions.check_equal(data["event"], EventStatus.SUCCESS_SUBSCRIPTION)
             BasicAssertions.check_equal(data["channel"], wrong_channel)
+        finally:
+            await automator.ws.close()
+
+
+class TestSubscribeLiveTrades:
+    @pytest.mark.asyncio
+    async def test_success_subscribe_live_trades(self, automator, get_ws_url, get_schemas, market):
+        channel = ChannelTypes.LIVE_TRADES + market
+        await automator.ws.connect(get_ws_url)
+        try:
+            BasicAssertions.check_equal(automator.ws.conn.state.name, Connection.OPEN)
+            await automator.ws.send(json.dumps({
+                "event": EventName.SUBSCRIBE,
+                "data": {
+                    "channel": channel
+                }
+            }))
+            msg = await automator.ws.wait_for_data()
+            Schema.validate_schema(msg, get_schemas["subscribe_success_schema"])
+            data = json.loads(msg)
+            BasicAssertions.check_equal(data["event"], EventStatus.SUCCESS_SUBSCRIPTION)
+            BasicAssertions.check_equal(data["channel"], channel)
+        finally:
+            await automator.ws.close()
+            BasicAssertions.check_equal(automator.ws.conn.state.name, Connection.CLOSED)
+
+    @pytest.mark.asyncio
+    async def test_check_success_live_trades_data(self, automator, get_ws_url, get_schemas, market):
+        channel = ChannelTypes.LIVE_TRADES + market
+        await automator.ws.connect(get_ws_url)
+        try:
+            await automator.ws.send(json.dumps({
+                "event": EventName.SUBSCRIBE,
+                "data": {
+                    "channel": channel
+                }
+            }))
+            messages = []
+            for _ in range(5):
+                try:
+                    msg = await asyncio.wait_for(automator.ws.recv(), timeout=20)
+                    messages.append(msg)
+                except asyncio.TimeoutError:
+                    print("There's only subscription, without any data")
+                    break
+            assert len(messages) > 1, f'No data: {messages}'
+            for message in messages[1:]:
+                Schema.validate_schema(message, get_schemas["subscribe_live_trades_data_schema"])
+                data = json.loads(message)
+                BasicAssertions.check_equal(data["channel"], channel)
+                BasicAssertions.check_equal(data["event"], "trade")
         finally:
             await automator.ws.close()

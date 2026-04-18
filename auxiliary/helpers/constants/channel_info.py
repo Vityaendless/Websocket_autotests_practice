@@ -1,5 +1,6 @@
 class ChannelTypes:
     ORDER_BOOK = "order_book_"
+    LIVE_TRADES = "live_trades_"
 
 
 class EventStatus:
