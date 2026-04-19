@@ -4,6 +4,7 @@ class ChannelTypes:
     LIVE_ORDERS = "live_orders"
     DETAIL_ORDER_BOOK = "detail_order_book"
     DIFF_ORDER_BOOK = "diff_order_book"
+    FUNDING_RATE = "funding_rate"
 
 
 class EventStatus:

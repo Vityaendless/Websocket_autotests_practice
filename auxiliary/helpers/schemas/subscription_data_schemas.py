@@ -148,7 +148,7 @@ class SubscribitionDetailOrderBookDataSchema(Schema):
                 "channel": {"type": "string"},
                 "event": {"type": "string"}
             },
-            "additionalProperties": True,
+            "additionalProperties": False,
             "required": ["data", "channel", "event"]
         }
 
@@ -195,6 +195,33 @@ class SubscribitionDiffOrderBookDataSchema(Schema):
                 "channel": {"type": "string"},
                 "event": {"type": "string"}
             },
-            "additionalProperties": True,
+            "additionalProperties": False,
             "required": ["data", "channel", "event"]
+        }
+
+
+class SubscribitionFundingRateDataSchema(Schema):
+
+    def __init__(self):
+        super().__init__()
+        self._structure = {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "market": {"type": "string"},
+                        "mark_price": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"},
+                        "index_price": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"},
+                        "funding_rate": {"type": "string", "pattern": "^-?[0-9]+(\\.[0-9]+)?$"},
+                        "timestamp": {"type": "string", "pattern": "^[0-9]+$"},
+                        "next_funding_time": {"type": "string", "pattern": "^[0-9]+$"}
+                    },
+                    "required": ["market", "mark_price", "index_price", "funding_rate", "timestamp", "next_funding_time"]
+                },
+                "channel": {"type": "string"},
+                "event": {"type": "string"}
+            },
+            "required": ["data", "channel", "event"],
+            "additionalProperties": False
         }

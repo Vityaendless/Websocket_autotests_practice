@@ -7,7 +7,7 @@ from auxiliary.helpers.schemas import schemas
 from auxiliary.helpers.data.markets import MARKETS
 from auxiliary.helpers.data.wrong_jsons import (INVALID_JSONS, BAD_SUBSCRIPTION, INVALID_CHANNEL_OB, INVALID_CHANNEL_LT,
                                                 INVALID_CHANNEL_LO, INVALID_CHANNEL_DOB, INVALID_CHANNEL_DiffOB,
-                                                WRONG_CHANNELS)
+                                                INVALID_CHANNEL_FR, WRONG_CHANNELS)
 
 
 @pytest.fixture(scope="function")
@@ -61,6 +61,11 @@ def invalid_channel_detail_order_book(request):
 
 @pytest.fixture(scope="session", params=INVALID_CHANNEL_DiffOB)
 def invalid_channel_diff_order_book(request):
+    yield request.param
+
+
+@pytest.fixture(scope="session", params=INVALID_CHANNEL_FR)
+def invalid_channel_funding_rate(request):
     yield request.param
 
 
