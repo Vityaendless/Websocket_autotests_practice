@@ -151,3 +151,50 @@ class SubscribitionDetailOrderBookDataSchema(Schema):
             "additionalProperties": True,
             "required": ["data", "channel", "event"]
         }
+
+
+class SubscribitionDiffOrderBookDataSchema(Schema):
+
+    def __init__(self):
+        super().__init__()
+        self._structure = {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "timestamp": {"type": "string", "pattern": "^[0-9]+$"},
+                        "microtimestamp": {"type": "string", "pattern": "^[0-9]+$"},
+                        "bids": {
+                            "type": "array",
+                            "items": {
+                                "type": "array",
+                                "minItems": 2,
+                                "maxItems": 2,
+                                "prefixItems": [
+                                    {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"},
+                                    {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"}
+                                ]
+                            }
+                        },
+                        "asks": {
+                            "type": "array",
+                            "items": {
+                                "type": "array",
+                                "minItems": 2,
+                                "maxItems": 2,
+                                "prefixItems": [
+                                    {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"},
+                                    {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"}
+                                ]
+                            }
+                        }
+                    },
+                    "required": ["timestamp", "microtimestamp", "bids", "asks"]
+                },
+                "channel": {"type": "string"},
+                "event": {"type": "string"}
+            },
+            "additionalProperties": True,
+            "required": ["data", "channel", "event"]
+        }

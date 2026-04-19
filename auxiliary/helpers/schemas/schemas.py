@@ -2,7 +2,8 @@ from .subscription_succeeded_schemas import SubscribitionSucceededSchema as Subs
 from .subscription_data_schemas import (SubscribitionOrderBookDataSchema as SubscribeOBDS,
                                         SubscribitionLiveTradesDataSchema as SubscribeLTDS,
                                         SubscribitionLiveOrdersDataSchema as SubscribeLODS,
-                                        SubscribitionDetailOrderBookDataSchema as SubscribeDOBS)
+                                        SubscribitionDetailOrderBookDataSchema as SubscribeDOBS,
+                                        SubscribitionDiffOrderBookDataSchema as SubscribeDiffOBS)
 from .wrong_json_schema import WrongJsonSchema
 
 
@@ -11,6 +12,7 @@ subscribe_order_book_data_schema = SubscribeOBDS()
 subscribe_live_trades_data_schema = SubscribeLTDS()
 subscribe_live_orders_data_schema = SubscribeLODS()
 subscribe_detail_order_book_data_schema = SubscribeDOBS()
+subscribe_diff_order_book_data_schema = SubscribeDiffOBS()
 wrong_json_schema = WrongJsonSchema()
 
 schemas = {
@@ -19,5 +21,6 @@ schemas = {
     "subscribe_live_trades_data_schema": subscribe_live_trades_data_schema.get_schema(),
     "subscribe_live_orders_data_schema": subscribe_live_orders_data_schema.get_schema(),
     "subscribe_detail_order_book_data_schema": subscribe_detail_order_book_data_schema.get_schema(),
+    "subscribe_diff_order_book_data_schema": subscribe_diff_order_book_data_schema.get_schema(),
     "wrong_json_schema": wrong_json_schema.get_schema()
 }
