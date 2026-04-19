@@ -10,30 +10,37 @@ INVALID_JSONS = [
     '{"event": "bts:subscribe", "data": {"channel": "$CHANNEL"}',
     '{"event": "bts:subscribe", "data": {"channel": "$CHANNEL"}}}',
     '{"event" "bts:subscribe", "data": {"channel": "$CHANNEL"}}}',
-    '{"event": "bts:subscribe", "data": {"channel": order_book_aaveeur}}',
+    '{"event": "bts:subscribe", "data": {"channel": $CHANNEL}}',
 ]
 
 BAD_SUBSCRIPTION = [
-    '{"event": "bts:subscribe", "dat": {"channel": "order_book_aaveeur"}}',
-    '{"event": "bts:subscribe", "data": {"channe": "order_book_aaveeur"}}',
+    '{"event": "bts:subscribe", "dat": {"channel": "$CHANNEL_TYPE_aaveeur"}}',
+    '{"event": "bts:subscribe", "data": {"channe": "$CHANNEL_TYPE_aaveeur"}}',
     '{"event": "bts:subscribe", "data": {"channel": null}}',
     '{"event": "bts:subscribe", "data": {"channel": 1}}',
 ]
 
-INVALID_CHANNEL = [
+INVALID_CHANNEL_OB = [
     '{"event": "bts:subscribe", "data": {"channel": ""}}',
     '{"event": "bts:subscribe", "data": {"channel": "order"}}',
     '{"event": "bts:subscribe", "data": {"channel": "order_"}}',
     '{"event": "bts:subscribe", "data": {"channel": "order_boo"}}'
 ]
 
+INVALID_CHANNEL_LT = [
+    '{"event": "bts:subscribe", "data": {"channel": ""}}',
+    '{"event": "bts:subscribe", "data": {"channel": "live"}}',
+    '{"event": "bts:subscribe", "data": {"channel": "live_"}}',
+    '{"event": "bts:subscribe", "data": {"channel": "live_trade"}}'
+]
+
 one_channel = ModifyElements.get_random_elements(MARKETS)
 
 WRONG_CHANNELS = [
-    "order_book",
-    "order_book_",
-    "order_book_b",
-    "order_book_" + ModifyElements.get_str_without_first(one_channel),
-    "order_book_" + ModifyElements.get_str_without_last(one_channel),
-    "order_book_" + ModifyElements.modify_random_char(one_channel)
+    "$CHANNEL_TYPE",
+    "$CHANNEL_TYPE_",
+    "$CHANNEL_TYPE_b",
+    "$CHANNEL_TYPE_" + ModifyElements.get_str_without_first(one_channel),
+    "$CHANNEL_TYPE_" + ModifyElements.get_str_without_last(one_channel),
+    "$CHANNEL_TYPE_" + ModifyElements.modify_random_char(one_channel)
 ]

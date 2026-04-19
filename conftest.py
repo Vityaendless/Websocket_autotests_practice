@@ -5,7 +5,8 @@ from auxiliary.urls import BaseUrls
 from auxiliary.automator import Automator
 from auxiliary.helpers.schemas import schemas
 from auxiliary.helpers.data.markets import MARKETS
-from auxiliary.helpers.data.wrong_jsons import INVALID_JSONS, BAD_SUBSCRIPTION, INVALID_CHANNEL, WRONG_CHANNELS
+from auxiliary.helpers.data.wrong_jsons import (INVALID_JSONS, BAD_SUBSCRIPTION, INVALID_CHANNEL_OB, INVALID_CHANNEL_LT,
+                                                WRONG_CHANNELS)
 
 
 @pytest.fixture(scope="function")
@@ -37,8 +38,13 @@ def bad_subscription(request):
     yield request.param
 
 
-@pytest.fixture(scope="session", params=INVALID_CHANNEL)
-def invalid_channel(request):
+@pytest.fixture(scope="session", params=INVALID_CHANNEL_OB)
+def invalid_channel_order_book(request):
+    yield request.param
+
+
+@pytest.fixture(scope="session", params=INVALID_CHANNEL_LT)
+def invalid_channel_live_trades(request):
     yield request.param
 
 

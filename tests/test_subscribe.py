@@ -4,7 +4,7 @@ import asyncio
 
 from auxiliary.helpers.schemas import Schema
 from auxiliary.helpers.assertions import BasicAssertions
-from auxiliary.helpers.constants.channel_info import ChannelTypes, EventStatus, EventName
+from auxiliary.helpers.constants.channel_info import ChannelTypes, EventStatus, EventName, DataMessage
 from auxiliary.helpers.constants.connection_info import Connection
 from auxiliary.helpers.data.markets import MARKETS
 
@@ -70,7 +70,7 @@ class TestSubscribeOrderBook:
             Schema.validate_schema(msg, get_schemas["wrong_json_schema"])
             data = json.loads(msg)
             BasicAssertions.check_equal(data["event"], EventStatus.ERROR)
-            BasicAssertions.check_equal(data["data"]["message"], "Incorrect JSON format.")
+            BasicAssertions.check_equal(data["data"]["message"], DataMessage.INCORRECT_JSON)
             BasicAssertions.check_not_equal(data["channel"], channel)
         finally:
             await automator.ws.close()
@@ -79,35 +79,37 @@ class TestSubscribeOrderBook:
     async def test_bad_subscription_order_book(self, automator, get_ws_url, get_schemas, bad_subscription):
         await automator.ws.connect(get_ws_url)
         try:
-            await automator.ws.send(bad_subscription)
+            await automator.ws.send(bad_subscription.replace("$CHANNEL_TYPE", ChannelTypes.ORDER_BOOK))
             msg = await automator.ws.wait_for_data()
             Schema.validate_schema(msg, get_schemas["wrong_json_schema"])
             data = json.loads(msg)
             BasicAssertions.check_equal(data["event"], EventStatus.ERROR)
-            BasicAssertions.check_equal(data["data"]["message"], "Bad subscription string.")
+            BasicAssertions.check_equal(data["data"]["message"], DataMessage.BAD_SUBSCRIPTION)
             BasicAssertions.check_equal(data["channel"], "")
         finally:
             await automator.ws.close()
 
     @pytest.mark.asyncio
-    async def test_invalid_channel_order_book(self, automator, get_ws_url, get_schemas, invalid_channel):
+    async def test_invalid_channel_order_book(self, automator, get_ws_url, get_schemas, invalid_channel_order_book):
         await automator.ws.connect(get_ws_url)
         try:
-            await automator.ws.send(invalid_channel)
+            await automator.ws.send(invalid_channel_order_book)
             msg = await automator.ws.wait_for_data()
             Schema.validate_schema(msg, get_schemas["wrong_json_schema"])
             data = json.loads(msg)
             BasicAssertions.check_equal(data["event"], EventStatus.ERROR)
-            BasicAssertions.check_equal(data["data"]["message"], "Invalid channel provided.")
+            BasicAssertions.check_equal(data["data"]["message"], DataMessage.INVALID_CHANNEL)
             BasicAssertions.check_equal(data["channel"], "")
         finally:
             await automator.ws.close()
 
     @pytest.mark.asyncio
     async def test_incorrect_channel_order_book(self, automator, get_ws_url, get_schemas, wrong_channel):
+        wc = wrong_channel.replace("$CHANNEL_TYPE", ChannelTypes.ORDER_BOOK)
         await automator.ws.connect(get_ws_url)
         try:
-            await automator.ws.send('{"event": "bts:subscribe", "data": {"channel": "' + wrong_channel + '"}}')
+            await automator.ws.send(
+                '{"event": "bts:subscribe", "data": {"channel": "' + wc + '"}}')
             messages = []
             for _ in range(5):
                 try:
@@ -120,7 +122,7 @@ class TestSubscribeOrderBook:
             Schema.validate_schema(messages[0], get_schemas["subscribe_success_schema"])
             data = json.loads(messages[0])
             BasicAssertions.check_equal(data["event"], EventStatus.SUCCESS_SUBSCRIPTION)
-            BasicAssertions.check_equal(data["channel"], wrong_channel)
+            BasicAssertions.check_equal(data["channel"], wc)
         finally:
             await automator.ws.close()
 
@@ -172,5 +174,71 @@ class TestSubscribeLiveTrades:
                 data = json.loads(message)
                 BasicAssertions.check_equal(data["channel"], channel)
                 BasicAssertions.check_equal(data["event"], "trade")
+        finally:
+            await automator.ws.close()
+
+    @pytest.mark.asyncio
+    async def test_invalid_json_live_trades(self, automator, get_ws_url, get_schemas, invalid_json):
+        channel = ChannelTypes.LIVE_TRADES + MARKETS[0]
+        await automator.ws.connect(get_ws_url)
+        try:
+            await automator.ws.send(invalid_json.replace("$CHANNEL", channel))
+            msg = await automator.ws.wait_for_data()
+            Schema.validate_schema(msg, get_schemas["wrong_json_schema"])
+            data = json.loads(msg)
+            BasicAssertions.check_equal(data["event"], EventStatus.ERROR)
+            BasicAssertions.check_equal(data["data"]["message"], DataMessage.INCORRECT_JSON)
+            BasicAssertions.check_not_equal(data["channel"], channel)
+        finally:
+            await automator.ws.close()
+
+    @pytest.mark.asyncio
+    async def test_bad_subscription_live_trades(self, automator, get_ws_url, get_schemas, bad_subscription):
+        await automator.ws.connect(get_ws_url)
+        try:
+            await automator.ws.send(bad_subscription.replace("$CHANNEL_TYPE", ChannelTypes.LIVE_TRADES))
+            msg = await automator.ws.wait_for_data()
+            Schema.validate_schema(msg, get_schemas["wrong_json_schema"])
+            data = json.loads(msg)
+            BasicAssertions.check_equal(data["event"], EventStatus.ERROR)
+            BasicAssertions.check_equal(data["data"]["message"], DataMessage.BAD_SUBSCRIPTION)
+            BasicAssertions.check_equal(data["channel"], "")
+        finally:
+            await automator.ws.close()
+
+    @pytest.mark.asyncio
+    async def test_invalid_channel_live_trades(self, automator, get_ws_url, get_schemas, invalid_channel_live_trades):
+        await automator.ws.connect(get_ws_url)
+        try:
+            await automator.ws.send(invalid_channel_live_trades)
+            msg = await automator.ws.wait_for_data()
+            Schema.validate_schema(msg, get_schemas["wrong_json_schema"])
+            data = json.loads(msg)
+            BasicAssertions.check_equal(data["event"], EventStatus.ERROR)
+            BasicAssertions.check_equal(data["data"]["message"], DataMessage.INVALID_CHANNEL)
+            BasicAssertions.check_equal(data["channel"], "")
+        finally:
+            await automator.ws.close()
+
+    @pytest.mark.asyncio
+    async def test_incorrect_channel_live_trades(self, automator, get_ws_url, get_schemas, wrong_channel):
+        wc = wrong_channel.replace("$CHANNEL_TYPE", ChannelTypes.LIVE_TRADES)
+        await automator.ws.connect(get_ws_url)
+        try:
+            await automator.ws.send(
+                '{"event": "bts:subscribe", "data": {"channel": "' + wc + '"}}')
+            messages = []
+            for _ in range(5):
+                try:
+                    msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
+                    messages.append(msg)
+                except asyncio.TimeoutError:
+                    print("There's only subscription, without any data")
+                    break
+            assert len(messages) == 1, f'Data in incorrect channel: {messages}'
+            Schema.validate_schema(messages[0], get_schemas["subscribe_success_schema"])
+            data = json.loads(messages[0])
+            BasicAssertions.check_equal(data["event"], EventStatus.SUCCESS_SUBSCRIPTION)
+            BasicAssertions.check_equal(data["channel"], wc)
         finally:
             await automator.ws.close()

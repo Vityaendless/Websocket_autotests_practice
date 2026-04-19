@@ -10,3 +10,9 @@ class EventStatus:
 
 class EventName:
     SUBSCRIBE = "bts:subscribe"
+
+
+class DataMessage:
+    INCORRECT_JSON = "Incorrect JSON format."
+    BAD_SUBSCRIPTION = "Bad subscription string."
+    INVALID_CHANNEL = "Invalid channel provided."
