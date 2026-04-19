@@ -6,7 +6,7 @@ from auxiliary.automator import Automator
 from auxiliary.helpers.schemas import schemas
 from auxiliary.helpers.data.markets import MARKETS
 from auxiliary.helpers.data.wrong_jsons import (INVALID_JSONS, BAD_SUBSCRIPTION, INVALID_CHANNEL_OB, INVALID_CHANNEL_LT,
-                                                INVALID_CHANNEL_LO, WRONG_CHANNELS)
+                                                INVALID_CHANNEL_LO, INVALID_CHANNEL_DOB, WRONG_CHANNELS)
 
 
 @pytest.fixture(scope="function")
@@ -50,6 +50,11 @@ def invalid_channel_live_trades(request):
 
 @pytest.fixture(scope="session", params=INVALID_CHANNEL_LO)
 def invalid_channel_live_orders(request):
+    yield request.param
+
+
+@pytest.fixture(scope="session", params=INVALID_CHANNEL_DOB)
+def invalid_channel_detail_order_book(request):
     yield request.param
 
 

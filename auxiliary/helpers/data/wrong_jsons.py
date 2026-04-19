@@ -41,6 +41,15 @@ INVALID_CHANNEL_LO = [
     '{"event": "bts:subscribe", "data": {"channel": "live_order"}}'
 ]
 
+INVALID_CHANNEL_DOB = [
+    '{"event": "bts:subscribe", "data": {"channel": ""}}',
+    '{"event": "bts:subscribe", "data": {"channel": "detail"}}',
+    '{"event": "bts:subscribe", "data": {"channel": "detail_"}}',
+    '{"event": "bts:subscribe", "data": {"channel": "detail_order"}}',
+    '{"event": "bts:subscribe", "data": {"channel": "detail_order_"}}',
+    '{"event": "bts:subscribe", "data": {"channel": "detail_order_boo"}}',
+]
+
 one_channel = ModifyElements.get_random_elements(MARKETS)
 
 WRONG_CHANNELS = [
