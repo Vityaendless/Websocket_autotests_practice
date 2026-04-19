@@ -34,6 +34,13 @@ INVALID_CHANNEL_LT = [
     '{"event": "bts:subscribe", "data": {"channel": "live_trade"}}'
 ]
 
+INVALID_CHANNEL_LO = [
+    '{"event": "bts:subscribe", "data": {"channel": ""}}',
+    '{"event": "bts:subscribe", "data": {"channel": "live"}}',
+    '{"event": "bts:subscribe", "data": {"channel": "live_"}}',
+    '{"event": "bts:subscribe", "data": {"channel": "live_order"}}'
+]
+
 one_channel = ModifyElements.get_random_elements(MARKETS)
 
 WRONG_CHANNELS = [

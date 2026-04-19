@@ -102,3 +102,80 @@ class SubscribitionLiveTradesDataSchema(Schema):
             "additionalProperties": False,
             "required": ["data", "channel", "event"]
         }
+
+
+class SubscribitionLiveOrdersDataSchema(Schema):
+
+    def __init__(self):
+        super().__init__()
+        self._structure = {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "type": "integer"
+                        },
+                        "id_str": {
+                            "type": "string"
+                        },
+                        "order_type": {
+                            "type": "integer"
+                        },
+                        "order_subtype": {
+                            "type": "integer"
+                        },
+                        "datetime": {
+                            "type": "string"
+                        },
+                        "microtimestamp": {
+                            "type": "string",
+                            "pattern": "^[0-9]+$"
+                        },
+                        "amount": {
+                            "type": "number"
+                        },
+                        "amount_str": {
+                            "type": "string"
+                        },
+                        "amount_traded": {
+                            "type": "string"
+                        },
+                        "amount_at_create": {
+                            "type": "string"
+                        },
+                        "price": {
+                            "type": "number"
+                        },
+                        "price_str": {
+                            "type": "string"
+                        },
+                        "is_liquidation": {
+                            "type": "boolean"
+                        }
+                    },
+                    "required": ["id", "id_str", "order_type", "order_subtype", "datetime", "microtimestamp", "amount",
+                                 "amount_str", "amount_traded", "amount_at_create", "price", "price_str",
+                                 "is_liquidation"],
+                },
+                "channel": {
+                    "type": "string"
+                },
+                "event": {
+                    "type": "string"
+                },
+                "event_id": {
+                    "type": "string"
+                },
+                "pre_event_id": {
+                    "type": "string"
+                },
+                "order_source": {
+                    "type": "string"
+                }
+            },
+            "required": ["data", "channel", "event"],
+            "additionalProperties": False
+        }
+        
