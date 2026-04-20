@@ -9,11 +9,13 @@ class ChannelTypes:
 
 class EventStatus:
     SUCCESS_SUBSCRIPTION = "bts:subscription_succeeded"
+    SUCCESS_UNSUBSCRIPTION = "bts:unsubscription_succeeded"
     ERROR = "bts:error"
 
 
 class EventName:
     SUBSCRIBE = "bts:subscribe"
+    UNSUBSCRIBE = "bts:unsubscribe"
 
 
 class DataMessage:

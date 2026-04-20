@@ -2,29 +2,42 @@ from auxiliary.helpers.data.markets import MARKETS
 from auxiliary.helpers.help_functions.modify_elements_functions import ModifyElements
 
 INVALID_JSONS = [
-    '{"event": "bts:subscribe", "data": {"channel": "$CHANNEL",}}',
-    "{'event': 'bts:subscribe', 'data': {'channel': '$CHANNEL'}}",
-    '{"event": "bts:subscribe", "data": [{"channel": "$CHANNEL"}]}',
-    '{"event": "bts:subscribe" "data": {"channel": "$CHANNEL"}}',
-    '{event: "bts:subscribe", "data": {"channel": "$CHANNEL"}}',
-    '{"event": "bts:subscribe", "data": {"channel": "$CHANNEL"}',
-    '{"event": "bts:subscribe", "data": {"channel": "$CHANNEL"}}}',
-    '{"event" "bts:subscribe", "data": {"channel": "$CHANNEL"}}}',
-    '{"event": "bts:subscribe", "data": {"channel": $CHANNEL}}',
+    '{"event": "$EVENT", "data": {"channel": "$CHANNEL",}}',
+    "{'event': '$EVENT', 'data': {'channel': '$CHANNEL'}}",
+    '{"event": "$EVENT", "data": [{"channel": "$CHANNEL"}]}',
+    '{"event": "$EVENT" "data": {"channel": "$CHANNEL"}}',
+    '{event: "$EVENT", "data": {"channel": "$CHANNEL"}}',
+    '{"event": "$EVENT", "data": {"channel": "$CHANNEL"}',
+    '{"event": "$EVENT", "data": {"channel": "$CHANNEL"}}}',
+    '{"event" "$EVENT", "data": {"channel": "$CHANNEL"}}',
+    '{"event": "$EVENT", "data": {"channel": $CHANNEL}}',
+    '{"event": , "data": {"channel": $CHANNEL}}',
+    '{"event": 1, "data": {"channel": $CHANNEL}}',
+    '{"event": "$EVENT", null: {"channel": "$CHANNEL"}}',
+    '{null: "$EVENT", "data": {"channel": "$CHANNEL"}}',
+    '{"event": "$EVENT", "data": {null: "$CHANNEL"}}',
+    '{"event": "$EVENT", 1: {"channel": "$CHANNEL"}}',
+    '{1: "$EVENT", "data": {"channel": "$CHANNEL"}}',
+    '{"event": "$EVENT", "data": {1: "$CHANNEL"}}',
+    '{"event": "$EVENT", : {"channel": "$CHANNEL"}}',
+    '{: "$EVENT", "data": {"channel": "$CHANNEL"}}',
+    '{"event": "$EVENT", "data": {: "$CHANNEL"}}',
 ]
 
 BAD_SUBSCRIPTION = [
-    '{"event": "bts:subscribe", "dat": {"channel": "$CHANNEL_TYPE_aaveeur"}}',
-    '{"event": "bts:subscribe", "data": {"channe": "$CHANNEL_TYPE_aaveeur"}}',
-    '{"event": "bts:subscribe", "data": {"channel": null}}',
-    '{"event": "bts:subscribe", "data": {"channel": 1}}',
+    '{"event": "$EVENT", "dat": {"channel": "$CHANNEL_TYPE_aaveeur"}}',
+    '{"event": "$EVENT", "data": {"channe": "$CHANNEL_TYPE_aaveeur"}}',
+    '{"event": "$EVENT", "data": {"": "$CHANNEL_TYPE_aaveeur"}}',
+    '{"event": "$EVENT", "": {"channel": "$CHANNEL_TYPE_aaveeur"}}',
+    '{"event": "$EVENT", "data": {"channel": null}}',
+    '{"event": "$EVENT", "data": {"channel": 1}}',
 ]
 
 INVALID_CHANNEL_OB = [
-    '{"event": "bts:subscribe", "data": {"channel": ""}}',
-    '{"event": "bts:subscribe", "data": {"channel": "order"}}',
-    '{"event": "bts:subscribe", "data": {"channel": "order_"}}',
-    '{"event": "bts:subscribe", "data": {"channel": "order_boo"}}'
+    '{"event": "$EVENT", "data": {"channel": ""}}',
+    '{"event": "$EVENT", "data": {"channel": "order"}}',
+    '{"event": "$EVENT", "data": {"channel": "order_"}}',
+    '{"event": "$EVENT", "data": {"channel": "order_boo"}}'
 ]
 
 INVALID_CHANNEL_LT = [
@@ -75,4 +88,10 @@ WRONG_CHANNELS = [
     "$CHANNEL_TYPE_" + ModifyElements.get_str_without_first(one_channel),
     "$CHANNEL_TYPE_" + ModifyElements.get_str_without_last(one_channel),
     "$CHANNEL_TYPE_" + ModifyElements.modify_random_char(one_channel)
+]
+
+WRONG_EVENTS = [
+    '{"even": "$EVENT", "data": {"channel": "$CHANNEL_TYPE_aaveeur"}}',
+    '{"vent": "$EVENT", "data": {"channel": "$CHANNEL_TYPE_aaveeur"}}',
+    '{"": "$EVENT", "data": {"channel": "$CHANNEL_TYPE_aaveeur"}}'
 ]
