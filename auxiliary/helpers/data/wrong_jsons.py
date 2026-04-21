@@ -41,10 +41,10 @@ INVALID_CHANNEL_OB = [
 ]
 
 INVALID_CHANNEL_LT = [
-    '{"event": "bts:subscribe", "data": {"channel": ""}}',
-    '{"event": "bts:subscribe", "data": {"channel": "live"}}',
-    '{"event": "bts:subscribe", "data": {"channel": "live_"}}',
-    '{"event": "bts:subscribe", "data": {"channel": "live_trade"}}'
+    '{"event": "$EVENT", "data": {"channel": ""}}',
+    '{"event": "$EVENT", "data": {"channel": "live"}}',
+    '{"event": "$EVENT", "data": {"channel": "live_"}}',
+    '{"event": "$EVENT", "data": {"channel": "live_trade"}}'
 ]
 
 INVALID_CHANNEL_LO = [
@@ -82,16 +82,23 @@ INVALID_CHANNEL_FR = [
 one_channel = ModifyElements.get_random_elements(MARKETS)
 
 WRONG_CHANNELS = [
-    "$CHANNEL_TYPE",
-    "$CHANNEL_TYPE_",
-    "$CHANNEL_TYPE_b",
-    "$CHANNEL_TYPE_" + ModifyElements.get_str_without_first(one_channel),
-    "$CHANNEL_TYPE_" + ModifyElements.get_str_without_last(one_channel),
-    "$CHANNEL_TYPE_" + ModifyElements.modify_random_char(one_channel)
+    '{"event": "$EVENT", "data": {"channel": "$CHANNEL_TYPE"}}',
+    '{"event": "$EVENT", "data": {"channel": "$CHANNEL_TYPE_"}}',
+    '{"event": "$EVENT", "data": {"channel": "$CHANNEL_TYPE_b"}}',
+    '{"event": "$EVENT", "data": {"channel": "$CHANNEL_TYPE_' + ModifyElements.get_str_without_first(one_channel) + '"}}',
+    '{"event": "$EVENT", "data": {"channel": "$CHANNEL_TYPE_' + ModifyElements.get_str_without_last(one_channel) + '"}}',
+    '{"event": "$EVENT", "data": {"channel": "$CHANNEL_TYPE_' + ModifyElements.modify_random_char(one_channel) + '"}}'
+]
+
+WRONG_DATA_EVENTS = [
+    '{"event": "bts:$UNsubscrib", "data": {"channel": "$CHANNEL_TYPE_aaveeur"}}',
+    '{"event": "ts:$UNsubscribe", "data": {"channel": "$CHANNEL_TYPE_aaveeur"}}'
 ]
 
 WRONG_EVENTS = [
     '{"even": "$EVENT", "data": {"channel": "$CHANNEL_TYPE_aaveeur"}}',
     '{"vent": "$EVENT", "data": {"channel": "$CHANNEL_TYPE_aaveeur"}}',
-    '{"": "$EVENT", "data": {"channel": "$CHANNEL_TYPE_aaveeur"}}'
+    '{"": "$EVENT", "data": {"channel": "$CHANNEL_TYPE_aaveeur"}}',
+    '{"event": "", "data": {"channel": "$CHANNEL_TYPE_aaveeur"}}',
+    '{"event": null, "data": {"channel": "$CHANNEL_TYPE_aaveeur"}}'
 ]
