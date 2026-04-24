@@ -48,35 +48,35 @@ INVALID_CHANNEL_LT = [
 ]
 
 INVALID_CHANNEL_LO = [
-    '{"event": "bts:subscribe", "data": {"channel": ""}}',
-    '{"event": "bts:subscribe", "data": {"channel": "live"}}',
-    '{"event": "bts:subscribe", "data": {"channel": "live_"}}',
-    '{"event": "bts:subscribe", "data": {"channel": "live_order"}}'
+    '{"event": "$EVENT", "data": {"channel": ""}}',
+    '{"event": "$EVENT", "data": {"channel": "live"}}',
+    '{"event": "$EVENT", "data": {"channel": "live_"}}',
+    '{"event": "$EVENT", "data": {"channel": "live_order"}}'
 ]
 
 INVALID_CHANNEL_DOB = [
-    '{"event": "bts:subscribe", "data": {"channel": ""}}',
-    '{"event": "bts:subscribe", "data": {"channel": "detail"}}',
-    '{"event": "bts:subscribe", "data": {"channel": "detail_"}}',
-    '{"event": "bts:subscribe", "data": {"channel": "detail_order"}}',
-    '{"event": "bts:subscribe", "data": {"channel": "detail_order_"}}',
-    '{"event": "bts:subscribe", "data": {"channel": "detail_order_boo"}}',
+    '{"event": "$EVENT", "data": {"channel": ""}}',
+    '{"event": "$EVENT", "data": {"channel": "detail"}}',
+    '{"event": "$EVENT", "data": {"channel": "detail_"}}',
+    '{"event": "$EVENT", "data": {"channel": "detail_order"}}',
+    '{"event": "$EVENT", "data": {"channel": "detail_order_"}}',
+    '{"event": "$EVENT", "data": {"channel": "detail_order_boo"}}',
 ]
 
 INVALID_CHANNEL_DiffOB = [
-    '{"event": "bts:subscribe", "data": {"channel": ""}}',
-    '{"event": "bts:subscribe", "data": {"channel": "diff"}}',
-    '{"event": "bts:subscribe", "data": {"channel": "diff_"}}',
-    '{"event": "bts:subscribe", "data": {"channel": "diff_order"}}',
-    '{"event": "bts:subscribe", "data": {"channel": "diff_order_"}}',
-    '{"event": "bts:subscribe", "data": {"channel": "diff_order_boo"}}',
+    '{"event": "$EVENT", "data": {"channel": ""}}',
+    '{"event": "$EVENT", "data": {"channel": "diff"}}',
+    '{"event": "$EVENT", "data": {"channel": "diff_"}}',
+    '{"event": "$EVENT", "data": {"channel": "diff_order"}}',
+    '{"event": "$EVENT", "data": {"channel": "diff_order_"}}',
+    '{"event": "$EVENT", "data": {"channel": "diff_order_boo"}}',
 ]
 
 INVALID_CHANNEL_FR = [
-    '{"event": "bts:subscribe", "data": {"channel": ""}}',
-    '{"event": "bts:subscribe", "data": {"channel": "funding"}}',
-    '{"event": "bts:subscribe", "data": {"channel": "funding_"}}',
-    '{"event": "bts:subscribe", "data": {"channel": "funding_rat"}}'
+    '{"event": "$EVENT", "data": {"channel": ""}}',
+    '{"event": "$EVENT", "data": {"channel": "funding"}}',
+    '{"event": "$EVENT", "data": {"channel": "funding_"}}',
+    '{"event": "$EVENT", "data": {"channel": "funding_rat"}}'
 ]
 
 one_channel = ModifyElements.get_random_elements(MARKETS)
