@@ -22,6 +22,29 @@ INVALID_JSONS = [
     '{"event": "$EVENT", : {"channel": "$CHANNEL"}}',
     '{: "$EVENT", "data": {"channel": "$CHANNEL"}}',
     '{"event": "$EVENT", "data": {: "$CHANNEL"}}',
+    '',
+    '""'
+]
+
+INVALID_HB_JSONS = [
+    '{"event": "bts:heartbeat"',
+    '"event": "bts:heartbeat"}',
+    '{"event": "bts:heartbeat"}}',
+    '{{"event": "bts:heartbeat"}',
+    '{event": "bts:heartbeat"}',
+    '{"event: "bts:heartbeat"}',
+    '{event: "bts:heartbeat"}',
+    '{"event" "bts:heartbeat"}',
+    '{"event": bts:heartbeat"}',
+    '{"event": "bts:heartbeat}',
+    '{"event": bts:heartbeat}',
+    '{"event": 0}',
+    '{"event": }',
+    '{: "bts:heartbeat"}',
+    '{0: "bts:heartbeat"}',
+    '{null: "bts:heartbeat}"',
+    '',
+    '""'
 ]
 
 BAD_SUBSCRIPTION = [
@@ -31,6 +54,18 @@ BAD_SUBSCRIPTION = [
     '{"event": "$EVENT", "": {"channel": "$CHANNEL_TYPE_aaveeur"}}',
     '{"event": "$EVENT", "data": {"channel": null}}',
     '{"event": "$EVENT", "data": {"channel": 1}}',
+    '{}'
+]
+
+BAD_SUBSCRIPTION_HB = [
+    '{"event": "bts:heartbea"}',
+    '{"event": "ts:heartbeat"}',
+    '{"vent": "bts:heartbeat"}',
+    '{"even": "bts:heartbeat"}',
+    '{"": "bts:heartbeat"}',
+    '{"event": ""}',
+    '{"event": null}',
+    '{}'
 ]
 
 INVALID_CHANNEL_OB = [

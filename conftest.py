@@ -5,9 +5,10 @@ from auxiliary.urls import BaseUrls
 from auxiliary.automator import Automator
 from auxiliary.helpers.schemas import schemas
 from auxiliary.helpers.data.markets import MARKETS
-from auxiliary.helpers.data.wrong_jsons import (INVALID_JSONS, BAD_SUBSCRIPTION, INVALID_CHANNEL_OB, INVALID_CHANNEL_LT,
-                                                INVALID_CHANNEL_LO, INVALID_CHANNEL_DOB, INVALID_CHANNEL_DiffOB,
-                                                INVALID_CHANNEL_FR, WRONG_CHANNELS, WRONG_EVENTS, WRONG_DATA_EVENTS)
+from auxiliary.helpers.data.wrong_jsons import (INVALID_JSONS, INVALID_HB_JSONS, BAD_SUBSCRIPTION, BAD_SUBSCRIPTION_HB,
+                                                INVALID_CHANNEL_OB, INVALID_CHANNEL_LT, INVALID_CHANNEL_LO,
+                                                INVALID_CHANNEL_DOB, INVALID_CHANNEL_DiffOB, INVALID_CHANNEL_FR,
+                                                WRONG_CHANNELS, WRONG_EVENTS, WRONG_DATA_EVENTS)
 
 
 @pytest.fixture(scope="function")
@@ -15,9 +16,11 @@ def automator():
     a = Automator()
     yield a
 
+
 @pytest.fixture(scope="function")
 def get_ws_url():
     yield BaseUrls.WS_URL
+
 
 @pytest.fixture(scope="function")
 def get_schemas():
@@ -34,9 +37,20 @@ def invalid_json(request):
     yield request.param
 
 
+@pytest.fixture(scope="session", params=INVALID_HB_JSONS)
+def invalid_hb_json(request):
+    yield request.param
+
+
 @pytest.fixture(scope="session", params=BAD_SUBSCRIPTION)
 def bad_subscription(request):
     yield request.param
+
+
+@pytest.fixture(scope="session", params=BAD_SUBSCRIPTION_HB)
+def bad_subscription_hb(request):
+    yield request.param
+
 
 
 @pytest.fixture(scope="session", params=INVALID_CHANNEL_OB)

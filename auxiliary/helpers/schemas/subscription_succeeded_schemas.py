@@ -8,16 +8,9 @@ class SubscribitionSucceededSchema(Schema):
         self._structure = {
             "type": "object",
             "properties": {
-                "event": {
-                    "type": "string"
-                },
-                "channel": {
-                    "type": "string"
-                },
-                "data": {
-                    "type": "object",
-                    "const": {}
-                }
+                "event": {"type": "string"},
+                "channel": {"type": "string"},
+                "data": {"type": "object", "const": {}}
             },
             "additionalProperties": False,
             "required": ["event", "channel", "data"]
