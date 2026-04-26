@@ -7,6 +7,10 @@ class ChannelTypes:
     FUNDING_RATE = "funding_rate"
 
 
+TYPES_OF_CHANNELS = [ChannelTypes.ORDER_BOOK, ChannelTypes.LIVE_TRADES, ChannelTypes.LIVE_ORDERS,
+                     ChannelTypes.DETAIL_ORDER_BOOK, ChannelTypes.DIFF_ORDER_BOOK, ChannelTypes.FUNDING_RATE]
+
+
 class EventStatus:
     SUCCESS_SUBSCRIPTION = "bts:subscription_succeeded"
     SUCCESS_UNSUBSCRIPTION = "bts:unsubscription_succeeded"
