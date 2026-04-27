@@ -7,6 +7,18 @@ class ModifyElements:
     def get_random_elements(lst):
         return random.choice(lst)
 
+    #можно попробовать обертку с выше????
+    @staticmethod
+    def get_random_different(arr, current_value):
+        if len(arr) == 0:
+            raise ValueError("List is empty")
+        if all(x == current_value for x in arr):
+            raise ValueError("All data the same")
+        while True:
+            candidate = random.choice(arr)
+            if candidate != current_value:
+                return candidate
+
     @staticmethod
     def get_str_without_first(s):
         return s[1:] if len(s) > 0 else s
