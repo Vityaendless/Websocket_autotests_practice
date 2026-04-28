@@ -526,3 +526,719 @@ class TestCommonConnections:
         finally:
             await automator.ws.close()
 
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("channel_type", TYPES_OF_CHANNELS)
+    async def test_invalid_json_subscribe_invalid_json_unsubscribe(self, automator, get_ws_url, channel_type, market):
+        channel = channel_type + "_" + market
+        await automator.ws.connect(get_ws_url)
+        try:
+            await automator.ws.send(INVALID_JSONS[0]
+                                    .replace("$EVENT", EventName.SUBSCRIBE)
+                                    .replace("$CHANNEL", channel))
+            is_error_before = False
+            for _ in range(5):
+                try:
+                    msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
+                    print(msg)
+                    if json.loads(msg).get("event") == EventStatus.ERROR:
+                        is_error_before = True
+                        break
+                except asyncio.TimeoutError:
+                    print("Error confirmation not received")
+                    break
+            assert is_error_before, "Error confirmation not received in stream"
+            messages_before = []
+            for _ in range(5):
+                try:
+                    msg_before = await asyncio.wait_for(automator.ws.recv(), timeout=10)
+                    messages_before.append(msg_before)
+                    print(msg_before)
+                except asyncio.TimeoutError:
+                    print("There's only error, without any data")
+                    break
+            print(messages_before)
+            await automator.ws.send(INVALID_JSONS[0]
+                                    .replace("$EVENT", EventName.UNSUBSCRIBE)
+                                    .replace("$CHANNEL", channel))
+            is_error_after = False
+            for _ in range(5):
+                try:
+                    msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
+                    print(msg)
+                    if json.loads(msg).get("event") == EventStatus.ERROR:
+                        is_error_after = True
+                        break
+                except asyncio.TimeoutError:
+                    print("Error confirmation not received")
+                    break
+            assert is_error_after, "Error confirmation not received in stream"
+            messages_after = []
+            for _ in range(5):
+                try:
+                    msg_after = await asyncio.wait_for(automator.ws.recv(), timeout=10)
+                    messages_after.append(msg_after)
+                    print(msg_after)
+                except asyncio.TimeoutError:
+                    print("There's only error, without any data")
+                    break
+            print(messages_after)
+            assert len(messages_after) + len(messages_before) == 0, f"Wasn't data: {messages_after}, {messages_before}"
+        finally:
+            await automator.ws.close()
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("channel_type", TYPES_OF_CHANNELS)
+    async def test_invalid_json_subscribe_bad_subscription_unsubscribe(self, automator, get_ws_url, channel_type, market):
+        channel = channel_type + "_" + market
+        await automator.ws.connect(get_ws_url)
+        try:
+            await automator.ws.send(INVALID_JSONS[0]
+                                    .replace("$EVENT", EventName.SUBSCRIBE)
+                                    .replace("$CHANNEL", channel))
+            is_error_before = False
+            for _ in range(5):
+                try:
+                    msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
+                    print(msg)
+                    if json.loads(msg).get("event") == EventStatus.ERROR:
+                        is_error_before = True
+                        break
+                except asyncio.TimeoutError:
+                    print("Error confirmation not received")
+                    break
+            assert is_error_before, "Error confirmation not received in stream"
+            messages_before = []
+            for _ in range(5):
+                try:
+                    msg_before = await asyncio.wait_for(automator.ws.recv(), timeout=10)
+                    messages_before.append(msg_before)
+                    print(msg_before)
+                except asyncio.TimeoutError:
+                    print("There's only error, without any data")
+                    break
+            print(messages_before)
+            await automator.ws.send(BAD_SUBSCRIPTION[4]
+                                    .replace("$EVENT", EventName.UNSUBSCRIBE)
+                                    .replace("$CHANNEL_TYPE", channel_type))
+            is_error_after = False
+            for _ in range(5):
+                try:
+                    msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
+                    print(msg)
+                    if json.loads(msg).get("event") == EventStatus.ERROR:
+                        is_error_after = True
+                        break
+                except asyncio.TimeoutError:
+                    print("Error confirmation not received")
+                    break
+            assert is_error_after, "Error confirmation not received in stream"
+            messages_after = []
+            for _ in range(5):
+                try:
+                    msg_after = await asyncio.wait_for(automator.ws.recv(), timeout=10)
+                    messages_after.append(msg_after)
+                    print(msg_after)
+                except asyncio.TimeoutError:
+                    print("There's only error, without any data")
+                    break
+            print(messages_after)
+            assert len(messages_after) + len(messages_before) == 0, f"Wasn't data: {messages_after}, {messages_before}"
+        finally:
+            await automator.ws.close()
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("channel_type", TYPES_OF_CHANNELS)
+    async def test_invalid_json_subscribe_invalid_channel_unsubscribe(self, automator, get_ws_url, channel_type, market):
+        channel = channel_type + "_" + market
+        await automator.ws.connect(get_ws_url)
+        try:
+            await automator.ws.send(INVALID_JSONS[0]
+                                    .replace("$EVENT", EventName.SUBSCRIBE)
+                                    .replace("$CHANNEL", channel))
+            is_error_before = False
+            for _ in range(5):
+                try:
+                    msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
+                    print(msg)
+                    if json.loads(msg).get("event") == EventStatus.ERROR:
+                        is_error_before = True
+                        break
+                except asyncio.TimeoutError:
+                    print("Error confirmation not received")
+                    break
+            assert is_error_before, "Error confirmation not received in stream"
+            messages_before = []
+            for _ in range(5):
+                try:
+                    msg_before = await asyncio.wait_for(automator.ws.recv(), timeout=10)
+                    messages_before.append(msg_before)
+                    print(msg_before)
+                except asyncio.TimeoutError:
+                    print("There's only error, without any data")
+                    break
+            print(messages_before)
+            await automator.ws.send(INVALID_CHANNEL_OB[0].replace("$EVENT", EventName.UNSUBSCRIBE))
+            is_error_after = False
+            for _ in range(5):
+                try:
+                    msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
+                    print(msg)
+                    if json.loads(msg).get("event") == EventStatus.ERROR:
+                        is_error_after = True
+                        break
+                except asyncio.TimeoutError:
+                    print("Error confirmation not received")
+                    break
+            assert is_error_after, "Error confirmation not received in stream"
+            messages_after = []
+            for _ in range(5):
+                try:
+                    msg_after = await asyncio.wait_for(automator.ws.recv(), timeout=10)
+                    messages_after.append(msg_after)
+                    print(msg_after)
+                except asyncio.TimeoutError:
+                    print("There's only error, without any data")
+                    break
+            print(messages_after)
+            assert len(messages_after) + len(messages_before) == 0, f"Wasn't data: {messages_after}, {messages_before}"
+        finally:
+            await automator.ws.close()
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("channel_type", TYPES_OF_CHANNELS)
+    async def test_invalid_json_subscribe_incorrect_channel_unsubscribe(self, automator, get_ws_url, channel_type, market):
+        channel = channel_type + "_" + market
+        await automator.ws.connect(get_ws_url)
+        try:
+            await automator.ws.send(INVALID_JSONS[0]
+                                    .replace("$EVENT", EventName.SUBSCRIBE)
+                                    .replace("$CHANNEL", channel))
+            is_error_before = False
+            for _ in range(5):
+                try:
+                    msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
+                    print(msg)
+                    if json.loads(msg).get("event") == EventStatus.ERROR:
+                        is_error_before = True
+                        break
+                except asyncio.TimeoutError:
+                    print("Error confirmation not received")
+                    break
+            assert is_error_before, "Error confirmation not received in stream"
+            messages_before = []
+            for _ in range(5):
+                try:
+                    msg_before = await asyncio.wait_for(automator.ws.recv(), timeout=10)
+                    messages_before.append(msg_before)
+                    print(msg_before)
+                except asyncio.TimeoutError:
+                    print("There's only error, without any data")
+                    break
+            print(messages_before)
+            await automator.ws.send(WRONG_CHANNELS[0]
+                                    .replace("$EVENT", EventName.UNSUBSCRIBE)
+                                    .replace("$CHANNEL_TYPE", channel_type))
+            is_error_after = False
+            for _ in range(5):
+                try:
+                    msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
+                    print(msg)
+                    if json.loads(msg).get("event") == EventStatus.SUCCESS_UNSUBSCRIPTION:
+                        is_error_after = True
+                        break
+                except asyncio.TimeoutError:
+                    print("Error confirmation not received")
+                    break
+            assert is_error_after, "Error confirmation not received in stream"
+            messages_after = []
+            for _ in range(5):
+                try:
+                    msg_after = await asyncio.wait_for(automator.ws.recv(), timeout=10)
+                    messages_after.append(msg_after)
+                    print(msg_after)
+                except asyncio.TimeoutError:
+                    print("There's only error, without any data")
+                    break
+            print(messages_after)
+            assert len(messages_after) + len(messages_before) == 0, f"Wasn't data: {messages_after}, {messages_before}"
+        finally:
+            await automator.ws.close()
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("channel_type", TYPES_OF_CHANNELS)
+    async def test_invalid_json_subscribe_incorrect_event_unsubscribe(self, automator, get_ws_url, channel_type, market):
+        channel = channel_type + "_" + market
+        await automator.ws.connect(get_ws_url)
+        try:
+            await automator.ws.send(INVALID_JSONS[0]
+                                    .replace("$EVENT", EventName.SUBSCRIBE)
+                                    .replace("$CHANNEL", channel))
+            is_error_before = False
+            for _ in range(5):
+                try:
+                    msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
+                    print(msg)
+                    if json.loads(msg).get("event") == EventStatus.ERROR:
+                        is_error_before = True
+                        break
+                except asyncio.TimeoutError:
+                    print("Error confirmation not received")
+                    break
+            assert is_error_before, "Error confirmation not received in stream"
+            messages_before = []
+            for _ in range(5):
+                try:
+                    msg_before = await asyncio.wait_for(automator.ws.recv(), timeout=10)
+                    messages_before.append(msg_before)
+                    print(msg_before)
+                except asyncio.TimeoutError:
+                    print("There's only error, without any data")
+                    break
+            print(messages_before)
+            await automator.ws.send(
+                '{"even": "{' + EventName.UNSUBSCRIBE + '", "data": {"channel": "' + channel + '"}}'
+            )
+            is_error_after = False
+            for _ in range(5):
+                try:
+                    msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
+                    print(msg)
+                    if json.loads(msg).get("event") == "":
+                        is_error_after = True
+                        break
+                except asyncio.TimeoutError:
+                    print("Error confirmation not received")
+                    break
+            assert is_error_after, "Error confirmation not received in stream"
+            messages_after = []
+            for _ in range(5):
+                try:
+                    msg_after = await asyncio.wait_for(automator.ws.recv(), timeout=10)
+                    messages_after.append(msg_after)
+                    print(msg_after)
+                except asyncio.TimeoutError:
+                    print("There's only error, without any data")
+                    break
+            print(messages_after)
+            assert len(messages_after) + len(messages_before) == 0, f"Wasn't data: {messages_after}, {messages_before}"
+        finally:
+            await automator.ws.close()
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("channel_type", TYPES_OF_CHANNELS)
+    async def test_invalid_json_subscribe_incorrect_event_data_unsubscribe(
+            self, automator, get_ws_url, channel_type, market
+    ):
+        channel = channel_type + "_" + market
+        await automator.ws.connect(get_ws_url)
+        try:
+            await automator.ws.send(INVALID_JSONS[0]
+                                    .replace("$EVENT", EventName.SUBSCRIBE)
+                                    .replace("$CHANNEL", channel))
+            is_error_before = False
+            for _ in range(5):
+                try:
+                    msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
+                    print(msg)
+                    if json.loads(msg).get("event") == EventStatus.ERROR:
+                        is_error_before = True
+                        break
+                except asyncio.TimeoutError:
+                    print("Error confirmation not received")
+                    break
+            assert is_error_before, "Error confirmation not received in stream"
+            messages_before = []
+            for _ in range(5):
+                try:
+                    msg_before = await asyncio.wait_for(automator.ws.recv(), timeout=10)
+                    messages_before.append(msg_before)
+                    print(msg_before)
+                except asyncio.TimeoutError:
+                    print("There's only error, without any data")
+                    break
+            print(messages_before)
+            await automator.ws.send(
+                '{"event": "bts:unsubscrib", "data": {"channel": "' + channel + '"}}'
+            )
+            is_error_after = False
+            for _ in range(5):
+                try:
+                    msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
+                    print(msg)
+                    if json.loads(msg).get("event") == "bts:unsubscrib":
+                        is_error_after = True
+                        break
+                except asyncio.TimeoutError:
+                    print("Error confirmation not received")
+                    break
+            assert is_error_after, "Error confirmation not received in stream"
+            messages_after = []
+            for _ in range(5):
+                try:
+                    msg_after = await asyncio.wait_for(automator.ws.recv(), timeout=10)
+                    messages_after.append(msg_after)
+                    print(msg_after)
+                except asyncio.TimeoutError:
+                    print("There's only error, without any data")
+                    break
+            print(messages_after)
+            assert len(messages_after) + len(messages_before) == 0, f"Wasn't data: {messages_after}, {messages_before}"
+        finally:
+            await automator.ws.close()
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("channel_type", TYPES_OF_CHANNELS)
+    async def test_bad_subscription_subscribe_invalid_json_unsubscribe(self, automator, get_ws_url, channel_type, market):
+        channel = channel_type + "_" + market
+        await automator.ws.connect(get_ws_url)
+        try:
+            await automator.ws.send(BAD_SUBSCRIPTION[4]
+                                    .replace("$EVENT", EventName.SUBSCRIBE)
+                                    .replace("$CHANNEL_TYPE", channel_type))
+            is_error_before = False
+            for _ in range(5):
+                try:
+                    msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
+                    print(msg)
+                    if json.loads(msg).get("event") == EventStatus.ERROR:
+                        is_error_before = True
+                        break
+                except asyncio.TimeoutError:
+                    print("Error confirmation not received")
+                    break
+            assert is_error_before, "Error confirmation not received in stream"
+            messages_before = []
+            for _ in range(5):
+                try:
+                    msg_before = await asyncio.wait_for(automator.ws.recv(), timeout=10)
+                    messages_before.append(msg_before)
+                    print(msg_before)
+                except asyncio.TimeoutError:
+                    print("There's only error, without any data")
+                    break
+            print(messages_before)
+            await automator.ws.send(INVALID_JSONS[0]
+                                    .replace("$EVENT", EventName.UNSUBSCRIBE)
+                                    .replace("$CHANNEL", channel))
+            is_error_after = False
+            for _ in range(5):
+                try:
+                    msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
+                    print(msg)
+                    if json.loads(msg).get("event") == EventStatus.ERROR:
+                        is_error_after = True
+                        break
+                except asyncio.TimeoutError:
+                    print("Error confirmation not received")
+                    break
+            assert is_error_after, "Error confirmation not received in stream"
+            messages_after = []
+            for _ in range(5):
+                try:
+                    msg_after = await asyncio.wait_for(automator.ws.recv(), timeout=10)
+                    messages_after.append(msg_after)
+                    print(msg_after)
+                except asyncio.TimeoutError:
+                    print("There's only error, without any data")
+                    break
+            print(messages_after)
+            assert len(messages_after) + len(messages_before) == 0, f"Wasn't data: {messages_after}, {messages_before}"
+        finally:
+            await automator.ws.close()
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("channel_type", TYPES_OF_CHANNELS)
+    async def test_bad_subscription_subscribe_bad_subscription_unsubscribe(self, automator, get_ws_url, channel_type):
+        await automator.ws.connect(get_ws_url)
+        try:
+            await automator.ws.send(BAD_SUBSCRIPTION[4]
+                                    .replace("$EVENT", EventName.SUBSCRIBE)
+                                    .replace("$CHANNEL_TYPE", channel_type))
+            is_error_before = False
+            for _ in range(5):
+                try:
+                    msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
+                    print(msg)
+                    if json.loads(msg).get("event") == EventStatus.ERROR:
+                        is_error_before = True
+                        break
+                except asyncio.TimeoutError:
+                    print("Error confirmation not received")
+                    break
+            assert is_error_before, "Error confirmation not received in stream"
+            messages_before = []
+            for _ in range(5):
+                try:
+                    msg_before = await asyncio.wait_for(automator.ws.recv(), timeout=10)
+                    messages_before.append(msg_before)
+                    print(msg_before)
+                except asyncio.TimeoutError:
+                    print("There's only error, without any data")
+                    break
+            print(messages_before)
+            await automator.ws.send(BAD_SUBSCRIPTION[4]
+                                    .replace("$EVENT", EventName.UNSUBSCRIBE)
+                                    .replace("$CHANNEL_TYPE", channel_type))
+            is_error_after = False
+            for _ in range(5):
+                try:
+                    msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
+                    print(msg)
+                    if json.loads(msg).get("event") == EventStatus.ERROR:
+                        is_error_after = True
+                        break
+                except asyncio.TimeoutError:
+                    print("Error confirmation not received")
+                    break
+            assert is_error_after, "Error confirmation not received in stream"
+            messages_after = []
+            for _ in range(5):
+                try:
+                    msg_after = await asyncio.wait_for(automator.ws.recv(), timeout=10)
+                    messages_after.append(msg_after)
+                    print(msg_after)
+                except asyncio.TimeoutError:
+                    print("There's only error, without any data")
+                    break
+            print(messages_after)
+            assert len(messages_after) + len(messages_before) == 0, f"Wasn't data: {messages_after}, {messages_before}"
+        finally:
+            await automator.ws.close()
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("channel_type", TYPES_OF_CHANNELS)
+    async def test_bad_subscription_subscribe_invalid_channel_unsubscribe(self, automator, get_ws_url, channel_type):
+        await automator.ws.connect(get_ws_url)
+        try:
+            await automator.ws.send(BAD_SUBSCRIPTION[4]
+                                    .replace("$EVENT", EventName.SUBSCRIBE)
+                                    .replace("$CHANNEL_TYPE", channel_type))
+            is_error_before = False
+            for _ in range(5):
+                try:
+                    msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
+                    print(msg)
+                    if json.loads(msg).get("event") == EventStatus.ERROR:
+                        is_error_before = True
+                        break
+                except asyncio.TimeoutError:
+                    print("Error confirmation not received")
+                    break
+            assert is_error_before, "Error confirmation not received in stream"
+            messages_before = []
+            for _ in range(5):
+                try:
+                    msg_before = await asyncio.wait_for(automator.ws.recv(), timeout=10)
+                    messages_before.append(msg_before)
+                    print(msg_before)
+                except asyncio.TimeoutError:
+                    print("There's only error, without any data")
+                    break
+            print(messages_before)
+            await automator.ws.send(INVALID_CHANNEL_OB[0].replace("$EVENT", EventName.UNSUBSCRIBE))
+            is_error_after = False
+            for _ in range(5):
+                try:
+                    msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
+                    print(msg)
+                    if json.loads(msg).get("event") == EventStatus.ERROR:
+                        is_error_after = True
+                        break
+                except asyncio.TimeoutError:
+                    print("Error confirmation not received")
+                    break
+            assert is_error_after, "Error confirmation not received in stream"
+            messages_after = []
+            for _ in range(5):
+                try:
+                    msg_after = await asyncio.wait_for(automator.ws.recv(), timeout=10)
+                    messages_after.append(msg_after)
+                    print(msg_after)
+                except asyncio.TimeoutError:
+                    print("There's only error, without any data")
+                    break
+            print(messages_after)
+            assert len(messages_after) + len(messages_before) == 0, f"Wasn't data: {messages_after}, {messages_before}"
+        finally:
+            await automator.ws.close()
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("channel_type", TYPES_OF_CHANNELS)
+    async def test_bad_subscription_subscribe_incorrect_channel_unsubscribe(self, automator, get_ws_url, channel_type):
+        await automator.ws.connect(get_ws_url)
+        try:
+            await automator.ws.send(BAD_SUBSCRIPTION[4]
+                                    .replace("$EVENT", EventName.SUBSCRIBE)
+                                    .replace("$CHANNEL_TYPE", channel_type))
+            is_error_before = False
+            for _ in range(5):
+                try:
+                    msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
+                    print(msg)
+                    if json.loads(msg).get("event") == EventStatus.ERROR:
+                        is_error_before = True
+                        break
+                except asyncio.TimeoutError:
+                    print("Error confirmation not received")
+                    break
+            assert is_error_before, "Error confirmation not received in stream"
+            messages_before = []
+            for _ in range(5):
+                try:
+                    msg_before = await asyncio.wait_for(automator.ws.recv(), timeout=10)
+                    messages_before.append(msg_before)
+                    print(msg_before)
+                except asyncio.TimeoutError:
+                    print("There's only error, without any data")
+                    break
+            print(messages_before)
+            await automator.ws.send(WRONG_CHANNELS[0]
+                                    .replace("$EVENT", EventName.UNSUBSCRIBE)
+                                    .replace("$CHANNEL_TYPE", channel_type))
+            is_error_after = False
+            for _ in range(5):
+                try:
+                    msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
+                    print(msg)
+                    if json.loads(msg).get("event") == EventStatus.SUCCESS_UNSUBSCRIPTION:
+                        is_error_after = True
+                        break
+                except asyncio.TimeoutError:
+                    print("Error confirmation not received")
+                    break
+            assert is_error_after, "Error confirmation not received in stream"
+            messages_after = []
+            for _ in range(5):
+                try:
+                    msg_after = await asyncio.wait_for(automator.ws.recv(), timeout=10)
+                    messages_after.append(msg_after)
+                    print(msg_after)
+                except asyncio.TimeoutError:
+                    print("There's only error, without any data")
+                    break
+            print(messages_after)
+            assert len(messages_after) + len(messages_before) == 0, f"Wasn't data: {messages_after}, {messages_before}"
+        finally:
+            await automator.ws.close()
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("channel_type", TYPES_OF_CHANNELS)
+    async def test_bad_subscription_subscribe_incorrect_event_unsubscribe(self, automator, get_ws_url, channel_type, market):
+        channel = channel_type + "_" + market
+        await automator.ws.connect(get_ws_url)
+        try:
+            await automator.ws.send(BAD_SUBSCRIPTION[4]
+                                    .replace("$EVENT", EventName.SUBSCRIBE)
+                                    .replace("$CHANNEL_TYPE", channel_type))
+            is_error_before = False
+            for _ in range(5):
+                try:
+                    msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
+                    print(msg)
+                    if json.loads(msg).get("event") == EventStatus.ERROR:
+                        is_error_before = True
+                        break
+                except asyncio.TimeoutError:
+                    print("Error confirmation not received")
+                    break
+            assert is_error_before, "Error confirmation not received in stream"
+            messages_before = []
+            for _ in range(5):
+                try:
+                    msg_before = await asyncio.wait_for(automator.ws.recv(), timeout=10)
+                    messages_before.append(msg_before)
+                    print(msg_before)
+                except asyncio.TimeoutError:
+                    print("There's only error, without any data")
+                    break
+            print(messages_before)
+            await automator.ws.send(
+                '{"even": "{' + EventName.UNSUBSCRIBE + '", "data": {"channel": "' + channel + '"}}'
+            )
+            is_error_after = False
+            for _ in range(5):
+                try:
+                    msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
+                    print(msg)
+                    if json.loads(msg).get("event") == "":
+                        is_error_after = True
+                        break
+                except asyncio.TimeoutError:
+                    print("Error confirmation not received")
+                    break
+            assert is_error_after, "Error confirmation not received in stream"
+            messages_after = []
+            for _ in range(5):
+                try:
+                    msg_after = await asyncio.wait_for(automator.ws.recv(), timeout=10)
+                    messages_after.append(msg_after)
+                    print(msg_after)
+                except asyncio.TimeoutError:
+                    print("There's only error, without any data")
+                    break
+            print(messages_after)
+            assert len(messages_after) + len(messages_before) == 0, f"Wasn't data: {messages_after}, {messages_before}"
+        finally:
+            await automator.ws.close()
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("channel_type", TYPES_OF_CHANNELS)
+    async def test_bad_subscription_subscribe_incorrect_event_data_unsubscribe(
+            self, automator, get_ws_url, channel_type, market
+    ):
+        channel = channel_type + "_" + market
+        await automator.ws.connect(get_ws_url)
+        try:
+            await automator.ws.send(BAD_SUBSCRIPTION[4]
+                                    .replace("$EVENT", EventName.SUBSCRIBE)
+                                    .replace("$CHANNEL_TYPE", channel_type))
+            is_error_before = False
+            for _ in range(5):
+                try:
+                    msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
+                    print(msg)
+                    if json.loads(msg).get("event") == EventStatus.ERROR:
+                        is_error_before = True
+                        break
+                except asyncio.TimeoutError:
+                    print("Error confirmation not received")
+                    break
+            assert is_error_before, "Error confirmation not received in stream"
+            messages_before = []
+            for _ in range(5):
+                try:
+                    msg_before = await asyncio.wait_for(automator.ws.recv(), timeout=10)
+                    messages_before.append(msg_before)
+                    print(msg_before)
+                except asyncio.TimeoutError:
+                    print("There's only error, without any data")
+                    break
+            print(messages_before)
+            await automator.ws.send(
+                '{"event": "bts:unsubscrib", "data": {"channel": "' + channel + '"}}'
+            )
+            is_error_after = False
+            for _ in range(5):
+                try:
+                    msg = await asyncio.wait_for(automator.ws.recv(), timeout=5)
+                    print(msg)
+                    if json.loads(msg).get("event") == "bts:unsubscrib":
+                        is_error_after = True
+                        break
+                except asyncio.TimeoutError:
+                    print("Error confirmation not received")
+                    break
+            assert is_error_after, "Error confirmation not received in stream"
+            messages_after = []
+            for _ in range(5):
+                try:
+                    msg_after = await asyncio.wait_for(automator.ws.recv(), timeout=10)
+                    messages_after.append(msg_after)
+                    print(msg_after)
+                except asyncio.TimeoutError:
+                    print("There's only error, without any data")
+                    break
+            print(messages_after)
+            assert len(messages_after) + len(messages_before) == 0, f"Wasn't data: {messages_after}, {messages_before}"
+        finally:
+            await automator.ws.close()
