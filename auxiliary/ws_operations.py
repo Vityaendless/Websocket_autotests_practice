@@ -21,10 +21,15 @@ class WS:
     async def close(self):
         await self.conn.close()
 
-    async def wait_for_data(self):
-        timeout = 5
-        try:
-            msg = await asyncio.wait_for(self.recv(), timeout=timeout)
-            return msg
-        except asyncio.TimeoutError:
-            BasicAssertions.fail_method(f"Don't get success subscription message for {timeout} seconds")
+    async def wait_for_data(self, timeout=5):
+        messages = []
+        for i in range(5):
+            try:
+                msg = await asyncio.wait_for(self.recv(), timeout=timeout)
+                print(f'Got message: {msg}')
+                messages.append(msg)
+            except asyncio.TimeoutError:
+                if i == 0:
+                    BasicAssertions.fail_method(f"Don't get any message for {timeout} seconds")
+                break
+        return messages

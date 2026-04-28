@@ -4,26 +4,24 @@ import asyncio
 
 from auxiliary.helpers.schemas import Schema
 from auxiliary.helpers.assertions import BasicAssertions
-from auxiliary.helpers.constants.channel_info import ChannelTypes, EventStatus, EventName, DataMessage
+from auxiliary.helpers.constants.channel_info import (ChannelTypes, EventStatus, EventName, DataMessage,
+                                                      TYPES_OF_CHANNELS)
 from auxiliary.helpers.constants.connection_info import Connection
 from auxiliary.helpers.data.markets import MARKETS
+from auxiliary.helpers.help_functions import ModifyElements
 
 
 class TestSubscribeOrderBook:
-
     @pytest.mark.asyncio
-    async def test_success_subscribe_order_book(self, automator, get_ws_url, get_schemas, market):
-        channel = ChannelTypes.ORDER_BOOK + "_" + market
+    @pytest.mark.parametrize("channel_type", TYPES_OF_CHANNELS)
+    async def test_success_subscribe(self, automator, get_ws_url, get_schemas, channel_type, market):
+        channel = ModifyElements.create_channel(channel_type, market)
         await automator.ws.connect(get_ws_url)
         try:
             BasicAssertions.check_equal(automator.ws.conn.state.name, Connection.OPEN)
-            await automator.ws.send(json.dumps({
-                "event": EventName.SUBSCRIBE,
-                "data": {
-                    "channel": channel
-                }
-            }))
-            msg = await automator.ws.wait_for_data()
+            await automator.ws.send(json.dumps({"event": EventName.SUBSCRIBE, "data": {"channel": channel}}))
+            msgs = await automator.ws.wait_for_data()
+            msg = msgs[0]
             Schema.validate_schema(msg, get_schemas["subscribe_success_schema"])
             data = json.loads(msg)
             BasicAssertions.check_equal(data["event"], EventStatus.SUCCESS_SUBSCRIPTION)
@@ -182,27 +180,6 @@ class TestSubscribeOrderBook:
 
 class TestSubscribeLiveTrades:
     @pytest.mark.asyncio
-    async def test_success_subscribe_live_trades(self, automator, get_ws_url, get_schemas, market):
-        channel = ChannelTypes.LIVE_TRADES + "_" + market
-        await automator.ws.connect(get_ws_url)
-        try:
-            BasicAssertions.check_equal(automator.ws.conn.state.name, Connection.OPEN)
-            await automator.ws.send(json.dumps({
-                "event": EventName.SUBSCRIBE,
-                "data": {
-                    "channel": channel
-                }
-            }))
-            msg = await automator.ws.wait_for_data()
-            Schema.validate_schema(msg, get_schemas["subscribe_success_schema"])
-            data = json.loads(msg)
-            BasicAssertions.check_equal(data["event"], EventStatus.SUCCESS_SUBSCRIPTION)
-            BasicAssertions.check_equal(data["channel"], channel)
-        finally:
-            await automator.ws.close()
-            BasicAssertions.check_equal(automator.ws.conn.state.name, Connection.CLOSED)
-
-    @pytest.mark.asyncio
     async def test_check_success_live_trades_data(self, automator, get_ws_url, get_schemas, market):
         channel = ChannelTypes.LIVE_TRADES + "_" + market
         await automator.ws.connect(get_ws_url)
@@ -352,27 +329,6 @@ class TestSubscribeLiveTrades:
 
 class TestSubscribeLiveOrders:
     @pytest.mark.asyncio
-    async def test_success_subscribe_live_orders(self, automator, get_ws_url, get_schemas, market):
-        channel = ChannelTypes.LIVE_ORDERS + "_" + market
-        await automator.ws.connect(get_ws_url)
-        try:
-            BasicAssertions.check_equal(automator.ws.conn.state.name, Connection.OPEN)
-            await automator.ws.send(json.dumps({
-                "event": EventName.SUBSCRIBE,
-                "data": {
-                    "channel": channel
-                }
-            }))
-            msg = await automator.ws.wait_for_data()
-            Schema.validate_schema(msg, get_schemas["subscribe_success_schema"])
-            data = json.loads(msg)
-            BasicAssertions.check_equal(data["event"], EventStatus.SUCCESS_SUBSCRIPTION)
-            BasicAssertions.check_equal(data["channel"], channel)
-        finally:
-            await automator.ws.close()
-            BasicAssertions.check_equal(automator.ws.conn.state.name, Connection.CLOSED)
-
-    @pytest.mark.asyncio
     async def test_check_success_live_orders_data(self, automator, get_ws_url, get_schemas, market):
         channel = ChannelTypes.LIVE_ORDERS + "_" + market
         await automator.ws.connect(get_ws_url)
@@ -521,27 +477,6 @@ class TestSubscribeLiveOrders:
 
 
 class TestSubscribeDetailOrderBook:
-    @pytest.mark.asyncio
-    async def test_success_subscribe_detail_order_book(self, automator, get_ws_url, get_schemas, market):
-        channel = ChannelTypes.DETAIL_ORDER_BOOK + "_" + market
-        await automator.ws.connect(get_ws_url)
-        try:
-            BasicAssertions.check_equal(automator.ws.conn.state.name, Connection.OPEN)
-            await automator.ws.send(json.dumps({
-                "event": EventName.SUBSCRIBE,
-                "data": {
-                    "channel": channel
-                }
-            }))
-            msg = await automator.ws.wait_for_data()
-            Schema.validate_schema(msg, get_schemas["subscribe_success_schema"])
-            data = json.loads(msg)
-            BasicAssertions.check_equal(data["event"], EventStatus.SUCCESS_SUBSCRIPTION)
-            BasicAssertions.check_equal(data["channel"], channel)
-        finally:
-            await automator.ws.close()
-            BasicAssertions.check_equal(automator.ws.conn.state.name, Connection.CLOSED)
-
     @pytest.mark.asyncio
     async def test_check_success_detail_order_book_data(self, automator, get_ws_url, get_schemas, market):
         channel = ChannelTypes.DETAIL_ORDER_BOOK + "_" + market
@@ -696,27 +631,6 @@ class TestSubscribeDetailOrderBook:
 
 class TestSubscribeDiffOrderBook:
     @pytest.mark.asyncio
-    async def test_success_subscribe_diff_order_book(self, automator, get_ws_url, get_schemas, market):
-        channel = ChannelTypes.DIFF_ORDER_BOOK + "_" + market
-        await automator.ws.connect(get_ws_url)
-        try:
-            BasicAssertions.check_equal(automator.ws.conn.state.name, Connection.OPEN)
-            await automator.ws.send(json.dumps({
-                "event": EventName.SUBSCRIBE,
-                "data": {
-                    "channel": channel
-                }
-            }))
-            msg = await automator.ws.wait_for_data()
-            Schema.validate_schema(msg, get_schemas["subscribe_success_schema"])
-            data = json.loads(msg)
-            BasicAssertions.check_equal(data["event"], EventStatus.SUCCESS_SUBSCRIPTION)
-            BasicAssertions.check_equal(data["channel"], channel)
-        finally:
-            await automator.ws.close()
-            BasicAssertions.check_equal(automator.ws.conn.state.name, Connection.CLOSED)
-
-    @pytest.mark.asyncio
     async def test_check_success_diff_order_book_data(self, automator, get_ws_url, get_schemas, market):
         channel = ChannelTypes.DIFF_ORDER_BOOK + "_" + market
         await automator.ws.connect(get_ws_url)
@@ -867,27 +781,6 @@ class TestSubscribeDiffOrderBook:
 
 
 class TestSubscribeFundingRate:
-    @pytest.mark.asyncio
-    async def test_success_subscribe_funding_rate(self, automator, get_ws_url, get_schemas, market):
-        channel = ChannelTypes.FUNDING_RATE + "_" + market
-        await automator.ws.connect(get_ws_url)
-        try:
-            BasicAssertions.check_equal(automator.ws.conn.state.name, Connection.OPEN)
-            await automator.ws.send(json.dumps({
-                "event": EventName.SUBSCRIBE,
-                "data": {
-                    "channel": channel
-                }
-            }))
-            msg = await automator.ws.wait_for_data()
-            Schema.validate_schema(msg, get_schemas["subscribe_success_schema"])
-            data = json.loads(msg)
-            BasicAssertions.check_equal(data["event"], EventStatus.SUCCESS_SUBSCRIPTION)
-            BasicAssertions.check_equal(data["channel"], channel)
-        finally:
-            await automator.ws.close()
-            BasicAssertions.check_equal(automator.ws.conn.state.name, Connection.CLOSED)
-
     @pytest.mark.asyncio
     async def test_check_success_funding_rate_data(self, automator, get_ws_url, get_schemas, market):
         channel = ChannelTypes.FUNDING_RATE + "_" + market

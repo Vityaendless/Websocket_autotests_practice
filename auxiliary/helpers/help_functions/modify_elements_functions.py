@@ -36,3 +36,7 @@ class ModifyElements:
         else:
             modified = s
         return modified
+
+    @staticmethod
+    def create_channel(channel_type, market):
+        return channel_type + "_" + market

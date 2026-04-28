@@ -11,7 +11,7 @@ class Schema:
 
     @staticmethod
     def validate_schema(msg, schema):
-        print("CHECK DATA: " + msg)
+        print("CHECK DATA with scheme: " + msg)
         data = json.loads(msg)
         try:
             validate(instance=data, schema=schema)
