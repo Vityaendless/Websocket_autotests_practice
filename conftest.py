@@ -9,6 +9,7 @@ from auxiliary.helpers.data.wrong_jsons import (INVALID_JSONS, INVALID_HB_JSONS,
                                                 INVALID_CHANNEL_OB, INVALID_CHANNEL_LT, INVALID_CHANNEL_LO,
                                                 INVALID_CHANNEL_DOB, INVALID_CHANNEL_DiffOB, INVALID_CHANNEL_FR,
                                                 WRONG_CHANNELS, WRONG_EVENTS, WRONG_DATA_EVENTS)
+from auxiliary.helpers.constants.channel_info import TYPES_OF_CHANNELS
 
 
 @pytest.fixture(scope="function")
@@ -20,6 +21,11 @@ def automator():
 @pytest.fixture(scope="function")
 def get_ws_url():
     yield BaseUrls.WS_URL
+
+
+@pytest.fixture(params=TYPES_OF_CHANNELS)
+def channel_type(request):
+    return request.param
 
 
 @pytest.fixture(scope="function")

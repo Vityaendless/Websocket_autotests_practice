@@ -21,9 +21,9 @@ class WS:
     async def close(self):
         await self.conn.close()
 
-    async def wait_for_data(self, timeout=5):
+    async def wait_for_data(self, n=1, timeout=5):
         messages = []
-        for i in range(5):
+        for i in range(n):
             try:
                 msg = await asyncio.wait_for(self.recv(), timeout=timeout)
                 print(f'Got message: {msg}')

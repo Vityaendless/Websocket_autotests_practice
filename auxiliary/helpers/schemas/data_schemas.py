@@ -1,7 +1,7 @@
-from auxiliary.helpers.schemas import Schema
+from auxiliary.helpers.schemas.schema import Schema
 
 
-class SubscribitionOrderBookDataSchema(Schema):
+class OrderBookDataSchema(Schema):
 
     def __init__(self):
         super().__init__()
@@ -33,7 +33,7 @@ class SubscribitionOrderBookDataSchema(Schema):
         }
 
 
-class SubscribitionLiveTradesDataSchema(Schema):
+class LiveTradesDataSchema(Schema):
 
     def __init__(self):
         super().__init__()
@@ -65,7 +65,7 @@ class SubscribitionLiveTradesDataSchema(Schema):
         }
 
 
-class SubscribitionLiveOrdersDataSchema(Schema):
+class LiveOrdersDataSchema(Schema):
 
     def __init__(self):
         super().__init__()
@@ -104,7 +104,7 @@ class SubscribitionLiveOrdersDataSchema(Schema):
         }
 
 
-class SubscribitionDetailOrderBookDataSchema(Schema):
+class DetailOrderBookDataSchema(Schema):
 
     def __init__(self):
         super().__init__()
@@ -153,7 +153,7 @@ class SubscribitionDetailOrderBookDataSchema(Schema):
         }
 
 
-class SubscribitionDiffOrderBookDataSchema(Schema):
+class DiffOrderBookDataSchema(Schema):
 
     def __init__(self):
         super().__init__()
@@ -200,7 +200,7 @@ class SubscribitionDiffOrderBookDataSchema(Schema):
         }
 
 
-class SubscribitionFundingRateDataSchema(Schema):
+class FundingRateDataSchema(Schema):
 
     def __init__(self):
         super().__init__()
