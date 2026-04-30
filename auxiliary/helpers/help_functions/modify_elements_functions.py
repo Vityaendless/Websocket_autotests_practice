@@ -5,7 +5,9 @@ import string
 class ModifyElements:
     @staticmethod
     def get_random_elements(lst):
-        return random.choice(lst)
+        rm = random.choice(lst)
+        print(f"Random el: {rm}")
+        return rm
 
     #можно попробовать обертку с выше????
     @staticmethod
@@ -17,6 +19,7 @@ class ModifyElements:
         while True:
             candidate = random.choice(arr)
             if candidate != current_value:
+                print(f"Random el: {candidate}")
                 return candidate
 
     @staticmethod

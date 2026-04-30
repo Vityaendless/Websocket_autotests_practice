@@ -48,10 +48,10 @@ INVALID_HB_JSONS = [
 ]
 
 BAD_SUBSCRIPTION = [
-    '{"event": "$EVENT", "dat": {"channel": "$CHANNEL_TYPE_aaveeur"}}',
-    '{"event": "$EVENT", "data": {"channe": "$CHANNEL_TYPE_aaveeur"}}',
-    '{"event": "$EVENT", "data": {"": "$CHANNEL_TYPE_aaveeur"}}',
-    '{"event": "$EVENT", "": {"channel": "$CHANNEL_TYPE_aaveeur"}}',
+    '{"event": "$EVENT", "dat": {"channel": "$CHANNEL"}}',
+    '{"event": "$EVENT", "data": {"channe": "$CHANNEL"}}',
+    '{"event": "$EVENT", "data": {"": "$CHANNEL"}}',
+    '{"event": "$EVENT", "": {"channel": "$CHANNEL"}}',
     '{"event": "$EVENT", "data": {"channel": null}}',
     '{"event": "$EVENT", "data": {"channel": 1}}',
     '{}'

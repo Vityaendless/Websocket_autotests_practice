@@ -1,5 +1,6 @@
 import pytest
 import random
+import pytest_asyncio
 
 from auxiliary.urls import BaseUrls
 from auxiliary.automator import Automator
@@ -21,6 +22,13 @@ def automator():
 @pytest.fixture(scope="function")
 def get_ws_url():
     yield BaseUrls.WS_URL
+
+
+@pytest_asyncio.fixture
+async def ws_connection(automator, get_ws_url):
+    await automator.ws.connect(get_ws_url)
+    yield automator.ws
+    await automator.ws.close()
 
 
 @pytest.fixture(params=TYPES_OF_CHANNELS)
