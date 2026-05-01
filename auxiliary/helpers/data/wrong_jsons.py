@@ -91,8 +91,8 @@ INVALID_CHANNEL = [
     '{"event": "$EVENT", "data": {"channel": "funding_rat"}}'
 ]
 
-
 from auxiliary.helpers.help_functions.modify_elements_functions import ModifyElements
+
 one_channel = ModifyElements.get_random_elements(MARKETS)
 
 WRONG_CHANNELS = [
@@ -105,14 +105,14 @@ WRONG_CHANNELS = [
 ]
 
 WRONG_DATA_EVENTS = [
-    '{"event": "bts:$UNsubscrib", "data": {"channel": "$CHANNEL_TYPE_aaveeur"}}',
-    '{"event": "ts:$UNsubscribe", "data": {"channel": "$CHANNEL_TYPE_aaveeur"}}'
+    '{"event": "bts:$UNsubscrib", "data": {"channel": "$CHANNEL"}}',
+    '{"event": "ts:$UNsubscribe", "data": {"channel": "$CHANNEL"}}'
 ]
 
 WRONG_EVENTS = [
-    '{"even": "$EVENT", "data": {"channel": "$CHANNEL_TYPE_aaveeur"}}',
-    '{"vent": "$EVENT", "data": {"channel": "$CHANNEL_TYPE_aaveeur"}}',
-    '{"": "$EVENT", "data": {"channel": "$CHANNEL_TYPE_aaveeur"}}',
-    '{"event": "", "data": {"channel": "$CHANNEL_TYPE_aaveeur"}}',
-    '{"event": null, "data": {"channel": "$CHANNEL_TYPE_aaveeur"}}'
+    '{"even": "$EVENT", "data": {"channel": "$CHANNEL"}}',
+    '{"vent": "$EVENT", "data": {"channel": "$CHANNEL"}}',
+    '{"": "$EVENT", "data": {"channel": "$CHANNEL"}}',
+    '{"event": "", "data": {"channel": "$CHANNEL"}}',
+    '{"event": null, "data": {"channel": "$CHANNEL"}}'
 ]
