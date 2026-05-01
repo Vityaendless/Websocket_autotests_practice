@@ -13,12 +13,14 @@ class WS:
         print("STATE:", self.conn.state)
 
     async def send(self, msg):
+        print(f'Send msg: {msg}')
         await self.conn.send(msg)
 
     async def recv(self):
         return await self.conn.recv()
 
     async def close(self):
+        print('Close is closed')
         await self.conn.close()
 
     async def wait_for_data(self, n=1, timeout=5):

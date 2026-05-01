@@ -1,5 +1,5 @@
 from auxiliary.helpers.data.markets import MARKETS
-from auxiliary.helpers.help_functions.modify_elements_functions import ModifyElements
+
 
 INVALID_JSONS = [
     '{"event": "$EVENT", "data": {"channel": "$CHANNEL",}}',
@@ -68,52 +68,31 @@ BAD_SUBSCRIPTION_HB = [
     '{}'
 ]
 
-INVALID_CHANNEL_OB = [
-    '{"event": "$EVENT", "data": {"channel": ""}}',
+INVALID_CHANNEL = [
     '{"event": "$EVENT", "data": {"channel": "order"}}',
     '{"event": "$EVENT", "data": {"channel": "order_"}}',
-    '{"event": "$EVENT", "data": {"channel": "order_boo"}}'
-]
-
-INVALID_CHANNEL_LT = [
-    '{"event": "$EVENT", "data": {"channel": ""}}',
+    '{"event": "$EVENT", "data": {"channel": "order_boo"}}',
     '{"event": "$EVENT", "data": {"channel": "live"}}',
     '{"event": "$EVENT", "data": {"channel": "live_"}}',
-    '{"event": "$EVENT", "data": {"channel": "live_trade"}}'
-]
-
-INVALID_CHANNEL_LO = [
-    '{"event": "$EVENT", "data": {"channel": ""}}',
-    '{"event": "$EVENT", "data": {"channel": "live"}}',
-    '{"event": "$EVENT", "data": {"channel": "live_"}}',
-    '{"event": "$EVENT", "data": {"channel": "live_order"}}'
-]
-
-INVALID_CHANNEL_DOB = [
-    '{"event": "$EVENT", "data": {"channel": ""}}',
+    '{"event": "$EVENT", "data": {"channel": "live_trade"}}',
+    '{"event": "$EVENT", "data": {"channel": "live_order"}}',
     '{"event": "$EVENT", "data": {"channel": "detail"}}',
     '{"event": "$EVENT", "data": {"channel": "detail_"}}',
     '{"event": "$EVENT", "data": {"channel": "detail_order"}}',
     '{"event": "$EVENT", "data": {"channel": "detail_order_"}}',
     '{"event": "$EVENT", "data": {"channel": "detail_order_boo"}}',
-]
-
-INVALID_CHANNEL_DiffOB = [
-    '{"event": "$EVENT", "data": {"channel": ""}}',
     '{"event": "$EVENT", "data": {"channel": "diff"}}',
     '{"event": "$EVENT", "data": {"channel": "diff_"}}',
     '{"event": "$EVENT", "data": {"channel": "diff_order"}}',
     '{"event": "$EVENT", "data": {"channel": "diff_order_"}}',
     '{"event": "$EVENT", "data": {"channel": "diff_order_boo"}}',
-]
-
-INVALID_CHANNEL_FR = [
-    '{"event": "$EVENT", "data": {"channel": ""}}',
     '{"event": "$EVENT", "data": {"channel": "funding"}}',
     '{"event": "$EVENT", "data": {"channel": "funding_"}}',
     '{"event": "$EVENT", "data": {"channel": "funding_rat"}}'
 ]
 
+
+from auxiliary.helpers.help_functions.modify_elements_functions import ModifyElements
 one_channel = ModifyElements.get_random_elements(MARKETS)
 
 WRONG_CHANNELS = [
