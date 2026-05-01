@@ -1,2 +1,2 @@
 from .schema import Schema
-from .schemas import schemas
+from .scheme_resolver import common_schemas

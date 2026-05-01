@@ -1,6 +1,20 @@
 from auxiliary.helpers.constants.channel_info import ChannelTypes
 from .data_schemas import (OrderBookDataSchema, LiveTradesDataSchema, LiveOrdersDataSchema, DetailOrderBookDataSchema,
                            DiffOrderBookDataSchema, FundingRateDataSchema)
+from .succeeded_schemas import SucceededSchema
+from .wrong_json_schema import WrongJsonSchema
+from .heartbeat_schema import HeartbeatSuccessSchema
+
+
+success_schema = SucceededSchema()
+wrong_json_schema = WrongJsonSchema()
+heartbeat_success_schema = HeartbeatSuccessSchema()
+
+common_schemas = {
+    "success_schema": success_schema.get_schema(),
+    "wrong_json_schema": wrong_json_schema.get_schema(),
+    "heartbeat_success_schema": heartbeat_success_schema.get_schema()
+}
 
 
 class SchemaResolver:

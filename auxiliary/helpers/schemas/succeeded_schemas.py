@@ -1,7 +1,7 @@
 from auxiliary.helpers.schemas import Schema
 
 
-class SubscribitionSucceededSchema(Schema):
+class SucceededSchema(Schema):
 
     def __init__(self):
         super().__init__()

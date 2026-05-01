@@ -4,7 +4,7 @@ import pytest_asyncio
 
 from auxiliary.urls import BaseUrls
 from auxiliary.automator import Automator
-from auxiliary.helpers.schemas import schemas
+from auxiliary.helpers.schemas import common_schemas
 from auxiliary.helpers.data.markets import MARKETS
 from auxiliary.helpers.data.wrong_jsons import (INVALID_JSONS, INVALID_HB_JSONS, BAD_SUBSCRIPTION, BAD_SUBSCRIPTION_HB,
                                                 INVALID_CHANNEL, WRONG_CHANNELS, WRONG_EVENTS, WRONG_DATA_EVENTS)
@@ -36,7 +36,7 @@ def channel_type(request):
 
 @pytest.fixture(scope="function")
 def get_schemas():
-    yield schemas
+    yield common_schemas
 
 
 @pytest.fixture(scope="session", params=random.sample(MARKETS, 5))
