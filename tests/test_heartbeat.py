@@ -1,10 +1,9 @@
 import json
 import pytest
-import asyncio
 
 from auxiliary.helpers.schemas import Schema
 from auxiliary.helpers.assertions import BasicAssertions
-from auxiliary.helpers.constants.channel_info import ChannelTypes, EventStatus, EventName, DataMessage
+from auxiliary.helpers.constants.channel_info import EventStatus, EventName, DataMessage
 from auxiliary.helpers.constants.connection_info import Connection
 
 

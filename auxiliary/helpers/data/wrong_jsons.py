@@ -1,4 +1,5 @@
 from auxiliary.helpers.data.markets import MARKETS
+from auxiliary.helpers.constants.channel_info import EventName
 
 
 INVALID_JSONS = [
@@ -93,6 +94,15 @@ INVALID_CHANNEL = [
 
 from auxiliary.helpers.help_functions.modify_elements_functions import ModifyElements
 
+ERROR_MSGS = {
+    "invalid_json": lambda event, channel:
+    ModifyElements.get_random_elements(INVALID_JSONS).replace("$EVENT", event).replace("$CHANNEL", channel),
+    "bad_subscription": lambda event, channel:
+    ModifyElements.get_random_elements(BAD_SUBSCRIPTION).replace("$EVENT", event).replace("$CHANNEL", channel),
+    "invalid_channel": lambda event, channel:
+    ModifyElements.get_random_elements(INVALID_CHANNEL).replace("$EVENT", event)
+}
+
 one_channel = ModifyElements.get_random_elements(MARKETS)
 
 WRONG_CHANNELS = [
@@ -116,3 +126,13 @@ WRONG_EVENTS = [
     '{"event": "", "data": {"channel": "$CHANNEL"}}',
     '{"event": null, "data": {"channel": "$CHANNEL"}}'
 ]
+
+ERROR_DATA = {
+    "wrong_event": lambda event, channel, channel_type:
+    ModifyElements.get_random_elements(WRONG_EVENTS).replace("$EVENT", event).replace("$CHANNEL", channel),
+    "wrong_channel": lambda event, channel, channel_type:
+    ModifyElements.get_random_elements(WRONG_CHANNELS).replace("$EVENT", event).replace("$CHANNEL_TYPE", channel_type),
+    "wrong_data_event": lambda event, channel, channel_type:
+    ModifyElements.get_random_elements(WRONG_DATA_EVENTS).replace("$UN", "un" if event == EventName.UNSUBSCRIBE else "")
+    .replace("$CHANNEL", channel),
+}

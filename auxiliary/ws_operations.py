@@ -35,3 +35,12 @@ class WS:
                     BasicAssertions.fail_method(f"Don't get any message for {timeout} seconds")
                 break
         return messages
+
+    async def wait_for_silence(self, timeout=5):
+        messages = []
+        try:
+            msg = await asyncio.wait_for(self.recv(), timeout=timeout)
+            messages.append(msg)
+        except asyncio.TimeoutError:
+            return messages
+        return messages

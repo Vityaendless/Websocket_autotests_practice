@@ -7,8 +7,10 @@ from auxiliary.automator import Automator
 from auxiliary.helpers.schemas import common_schemas
 from auxiliary.helpers.data.markets import MARKETS
 from auxiliary.helpers.data.wrong_jsons import (INVALID_JSONS, INVALID_HB_JSONS, BAD_SUBSCRIPTION, BAD_SUBSCRIPTION_HB,
-                                                INVALID_CHANNEL, WRONG_CHANNELS, WRONG_EVENTS, WRONG_DATA_EVENTS)
+                                                INVALID_CHANNEL, WRONG_CHANNELS, WRONG_EVENTS, WRONG_DATA_EVENTS,
+                                                ERROR_MSGS, ERROR_DATA)
 from auxiliary.helpers.constants.channel_info import TYPES_OF_CHANNELS
+from auxiliary.helpers.help_functions import ModifyElements
 
 
 @pytest.fixture(scope="function")
@@ -44,6 +46,11 @@ def market(request):
     yield request.param
 
 
+@pytest.fixture(scope="session")
+def random_market():
+    return ModifyElements.get_random_elements(MARKETS)
+
+
 @pytest.fixture(scope="session", params=INVALID_JSONS)
 def invalid_json(request):
     yield request.param
@@ -69,6 +76,11 @@ def invalid_channel(request):
     yield request.param
 
 
+@pytest.fixture(scope="session")
+def random_err_msg():
+    return ModifyElements.get_random_elements(list(ERROR_MSGS.values()))
+
+
 @pytest.fixture(scope="session", params=WRONG_CHANNELS)
 def wrong_channel(request):
     yield request.param
@@ -82,3 +94,8 @@ def wrong_event(request):
 @pytest.fixture(scope="session", params=WRONG_DATA_EVENTS)
 def wrong_data_event(request):
     yield request.param
+
+
+@pytest.fixture(scope="session")
+def random_err_data():
+    return ModifyElements.get_random_elements(list(ERROR_DATA.values()))
