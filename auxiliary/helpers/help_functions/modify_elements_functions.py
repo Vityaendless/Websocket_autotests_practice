@@ -9,7 +9,6 @@ class ModifyElements:
         print(f"Random el: {rm}")
         return rm
 
-    #можно попробовать обертку с выше????
     @staticmethod
     def get_random_different(arr, current_value):
         if len(arr) == 0:

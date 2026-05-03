@@ -36,6 +36,16 @@ def channel_type(request):
     return request.param
 
 
+@pytest.fixture(scope="session")
+def random_channel_type():
+    return ModifyElements.get_random_elements(TYPES_OF_CHANNELS)
+
+
+@pytest.fixture(scope="session")
+def random_diff_channel_type(random_channel_type):
+    return ModifyElements.get_random_different(TYPES_OF_CHANNELS, random_channel_type)
+
+
 @pytest.fixture(scope="function")
 def get_schemas():
     yield common_schemas
