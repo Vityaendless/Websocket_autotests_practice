@@ -39,9 +39,9 @@ class WS:
 
     async def wait_for_silence(self, timeout=Timeout.SHORT):
         messages = []
-        try:
-            msg = await asyncio.wait_for(self.recv(), timeout=timeout)
-            messages.append(msg)
-        except asyncio.TimeoutError:
-            return messages
-        return messages
+        while True:
+            try:
+                msg = await asyncio.wait_for(self.recv(), timeout=timeout)
+                messages.append(msg)
+            except asyncio.TimeoutError:
+                return messages

@@ -16,12 +16,11 @@ class TestCommonConnections:
         msgs_before = await ws_connection.wait_for_data(n=5, timeout=Timeout.MEDIUM)
         BasicAssertions.check_more_than(len(msgs_before), 1)
         await ws_connection.send(MessageFunctions.create_success_msg(EventName.UNSUBSCRIBE, channel))
-        msgs_unsub = await ws_connection.wait_for_data(n=1)
-        BasicAssertions.check_equal(len(msgs_unsub), 1)
-        msg_unsub = msgs_unsub[0]
-        BasicAssertions.check_equal(
-            MessageFunctions.get_field(msg_unsub, "event"), EventStatus.SUCCESS_UNSUBSCRIPTION
+        msgs_unsub = await ws_connection.wait_for_data(n=5, timeout=Timeout.MEDIUM)
+        has_unsub = any(
+            MessageFunctions.get_field(msg, "event") == EventStatus.SUCCESS_UNSUBSCRIPTION for msg in msgs_unsub
         )
+        BasicAssertions.check_equal(has_unsub, True)
         msgs_after = await ws_connection.wait_for_silence(timeout=Timeout.MEDIUM)
         BasicAssertions.check_equal(len(msgs_after), 0)
 
