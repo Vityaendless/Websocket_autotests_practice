@@ -1,11 +1,10 @@
-import json
 import pytest
 
-from auxiliary.helpers.schemas import Schema
 from auxiliary.helpers.assertions import BasicAssertions
 from auxiliary.helpers.constants.channel_info import EventStatus, EventName, DataMessage
 from auxiliary.helpers.constants.connection_info import Connection
-from auxiliary.helpers.help_functions import ModifyElements
+from auxiliary.helpers.help_functions import ModifyElements, MessageFunctions
+from auxiliary.helpers.schemas import Schema
 
 
 class TestUnsubscribe:
@@ -15,11 +14,11 @@ class TestUnsubscribe:
         await automator.ws.connect(get_ws_url)
         try:
             BasicAssertions.check_equal(automator.ws.conn.state.name, Connection.OPEN)
-            await automator.ws.send(json.dumps({"event": EventName.UNSUBSCRIBE, "data": {"channel": channel}}))
+            await automator.ws.send(MessageFunctions.create_success_msg(EventName.UNSUBSCRIBE, channel))
             msgs = await automator.ws.wait_for_data()
             msg = msgs[0]
             Schema.validate_schema(msg, get_schemas["success_schema"])
-            data = json.loads(msg)
+            data = MessageFunctions.parse_msg(msg)
             BasicAssertions.check_equal(data["event"], EventStatus.SUCCESS_UNSUBSCRIPTION)
             BasicAssertions.check_equal(data["channel"], channel)
         finally:
@@ -36,7 +35,7 @@ class TestUnsubscribe:
         BasicAssertions.check_equal(len(msgs), 1)
         msg = msgs[0]
         Schema.validate_schema(msg, scheme=get_schemas["wrong_json_schema"])
-        data = json.loads(msg)
+        data = MessageFunctions.parse_msg(msg)
         BasicAssertions.check_equal(data["event"], EventStatus.ERROR)
         BasicAssertions.check_equal(data["data"]["message"], DataMessage.INCORRECT_JSON)
         BasicAssertions.check_not_equal(data["channel"], channel)
@@ -51,7 +50,7 @@ class TestUnsubscribe:
         BasicAssertions.check_equal(len(msgs), 1)
         msg = msgs[0]
         Schema.validate_schema(msg, get_schemas["wrong_json_schema"])
-        data = json.loads(msg)
+        data = MessageFunctions.parse_msg(msg)
         BasicAssertions.check_equal(data["event"], EventStatus.ERROR)
         BasicAssertions.check_equal(data["data"]["message"], DataMessage.BAD_SUBSCRIPTION)
         BasicAssertions.check_equal(data["channel"], "")
@@ -63,7 +62,7 @@ class TestUnsubscribe:
         BasicAssertions.check_equal(len(msgs), 1)
         msg = msgs[0]
         Schema.validate_schema(msg, get_schemas["wrong_json_schema"])
-        data = json.loads(msg)
+        data = MessageFunctions.parse_msg(msg)
         BasicAssertions.check_equal(data["event"], EventStatus.ERROR)
         BasicAssertions.check_equal(data["data"]["message"], DataMessage.INVALID_CHANNEL)
         BasicAssertions.check_equal(data["channel"], "")
@@ -77,7 +76,7 @@ class TestUnsubscribe:
         BasicAssertions.check_equal(len(msgs), 1)
         msg = msgs[0]
         Schema.validate_schema(msg, get_schemas["success_schema"])
-        data = json.loads(msg)
+        data = MessageFunctions.parse_msg(msg)
         BasicAssertions.check_equal(data["event"], EventStatus.SUCCESS_UNSUBSCRIPTION)
         BasicAssertions.check_sub_in_full(data["channel"], channel_type)
 
@@ -91,7 +90,7 @@ class TestUnsubscribe:
         BasicAssertions.check_equal(len(msgs), 1)
         msg = msgs[0]
         Schema.validate_schema(msg, get_schemas["success_schema"])
-        data = json.loads(msg)
+        data = MessageFunctions.parse_msg(msg)
         BasicAssertions.check_equal(data["event"], "")
         BasicAssertions.check_equal(data["channel"], channel)
 
@@ -105,5 +104,4 @@ class TestUnsubscribe:
         BasicAssertions.check_equal(len(msgs), 1)
         msg = msgs[0]
         Schema.validate_schema(msg, get_schemas["success_schema"])
-        data = json.loads(msg)
-        BasicAssertions.check_equal(data["channel"], channel)
+        BasicAssertions.check_equal(MessageFunctions.get_field(msg, "channel"), channel)

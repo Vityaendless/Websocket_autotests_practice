@@ -1,10 +1,10 @@
-import json
 import pytest
 
-from auxiliary.helpers.schemas import Schema
 from auxiliary.helpers.assertions import BasicAssertions
 from auxiliary.helpers.constants.channel_info import EventStatus, EventName, DataMessage
 from auxiliary.helpers.constants.connection_info import Connection
+from auxiliary.helpers.help_functions import MessageFunctions
+from auxiliary.helpers.schemas import Schema
 
 
 class TestHeartbeat:
@@ -13,12 +13,12 @@ class TestHeartbeat:
         await automator.ws.connect(get_ws_url)
         try:
             BasicAssertions.check_equal(automator.ws.conn.state.name, Connection.OPEN)
-            await automator.ws.send(json.dumps({"event": EventName.HEARTBEAT}))
+            await automator.ws.send(MessageFunctions.create_success_msg(EventName.HEARTBEAT))
             msgs = await automator.ws.wait_for_data()
             BasicAssertions.check_equal(len(msgs), 1)
             msg = msgs[0]
             Schema.validate_schema(msg, get_schemas["heartbeat_success_schema"])
-            data = json.loads(msg)
+            data = MessageFunctions.parse_msg(msg)
             BasicAssertions.check_equal(data["event"], EventStatus.HEARTBEAT)
             BasicAssertions.check_equal(data["data"]["status"], "success")
             BasicAssertions.check_equal(data["channel"], "")
@@ -33,7 +33,7 @@ class TestHeartbeat:
         BasicAssertions.check_equal(len(msgs), 1)
         msg = msgs[0]
         Schema.validate_schema(msg, get_schemas["wrong_json_schema"])
-        data = json.loads(msg)
+        data = MessageFunctions.parse_msg(msg)
         BasicAssertions.check_equal(data["event"], EventStatus.ERROR)
         BasicAssertions.check_equal(data["data"]["message"], DataMessage.INCORRECT_JSON)
         BasicAssertions.check_equal(data["channel"], "")
@@ -45,7 +45,7 @@ class TestHeartbeat:
         BasicAssertions.check_equal(len(msgs), 1)
         msg = msgs[0]
         Schema.validate_schema(msg, get_schemas["wrong_json_schema"])
-        data = json.loads(msg)
+        data = MessageFunctions.parse_msg(msg)
         BasicAssertions.check_equal(data["event"], EventStatus.ERROR)
         BasicAssertions.check_equal(data["data"]["message"], DataMessage.BAD_SUBSCRIPTION)
         BasicAssertions.check_equal(data["channel"], "")

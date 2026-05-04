@@ -1,1 +1,2 @@
 from .modify_elements_functions import ModifyElements
+from .message_functions import MessageFunctions

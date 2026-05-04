@@ -2,6 +2,7 @@ import websockets
 import asyncio
 
 from auxiliary.helpers.assertions.basic_assertions import BasicAssertions
+from auxiliary.helpers.constants.connection_info import Timeout
 
 
 class WS:
@@ -23,7 +24,7 @@ class WS:
         print('Close is closed')
         await self.conn.close()
 
-    async def wait_for_data(self, n=1, timeout=5):
+    async def wait_for_data(self, n=1, timeout=Timeout.SHORT):
         messages = []
         for i in range(n):
             try:
@@ -36,7 +37,7 @@ class WS:
                 break
         return messages
 
-    async def wait_for_silence(self, timeout=5):
+    async def wait_for_silence(self, timeout=Timeout.SHORT):
         messages = []
         try:
             msg = await asyncio.wait_for(self.recv(), timeout=timeout)
