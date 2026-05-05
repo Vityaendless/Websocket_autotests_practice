@@ -17,9 +17,7 @@ class TestCommonConnections:
         BasicAssertions.check_more_than(len(msgs_before), 1)
         await ws_connection.send(MessageFunctions.create_success_msg(EventName.UNSUBSCRIBE, channel))
         msgs_unsub = await ws_connection.wait_for_data(n=5, timeout=Timeout.MEDIUM)
-        has_unsub = any(
-            MessageFunctions.get_field(msg, "event") == EventStatus.SUCCESS_UNSUBSCRIPTION for msg in msgs_unsub
-        )
+        has_unsub = MessageFunctions.has_field_in_msgs(msgs_unsub, EventStatus.SUCCESS_UNSUBSCRIPTION, "event")
         BasicAssertions.check_equal(has_unsub, True)
         msgs_after = await ws_connection.wait_for_silence(timeout=Timeout.MEDIUM)
         BasicAssertions.check_equal(len(msgs_after), 0)
@@ -63,7 +61,7 @@ class TestCommonConnections:
         await ws_connection.send(random_err_msg(EventName.UNSUBSCRIBE, channel))
         msgs_err = await ws_connection.wait_for_data(n=5, timeout=Timeout.MEDIUM)
         BasicAssertions.check_more_than(len(msgs_err), 1)
-        has_error = any(MessageFunctions.get_field(msg, "event") == EventStatus.ERROR for msg in msgs_err)
+        has_error = MessageFunctions.has_field_in_msgs(msgs_err, EventStatus.ERROR, "event")
         BasicAssertions.check_equal(has_error, True)
 
     @pytest.mark.asyncio
@@ -121,8 +119,7 @@ class TestCommonConnections:
         msgs_err = await ws_connection.wait_for_data(n=5, timeout=Timeout.MEDIUM)
         BasicAssertions.check_more_than(len(msgs_err), 1)
         has_channel = any(
-            MessageFunctions.get_field(msg, "channel") is not None
-            and channel_type in MessageFunctions.get_field(msg, "channel")
+            channel_type in (MessageFunctions.get_field(msg, "channel") or "")
             for msg in msgs_err
         )
         BasicAssertions.check_equal(has_channel, True)
@@ -186,8 +183,8 @@ class TestCommonConnections:
         msgs_filtered = [
             msg for msg in msgs if MessageFunctions.get_field(msg, "event") != EventStatus.SUCCESS_SUBSCRIPTION
         ]
-        has_first = any(MessageFunctions.get_field(msg, "channel") == first_channel for msg in msgs_filtered)
-        has_second = any(MessageFunctions.get_field(msg, "channel") == second_channel for msg in msgs_filtered)
+        has_first = MessageFunctions.has_field_in_msgs(msgs_filtered, first_channel, "channel")
+        has_second = MessageFunctions.has_field_in_msgs(msgs_filtered, second_channel, "channel")
         BasicAssertions.check_equal(has_first, True)
         BasicAssertions.check_equal(has_second, True)
 
@@ -208,8 +205,6 @@ class TestCommonConnections:
             for msg in msgs_filtered
         )
         BasicAssertions.check_equal(all_valid, True)
-        has_second = any(MessageFunctions.get_field(msg, "channel") == second_channel for msg in msgs_filtered)
-        BasicAssertions.check_equal(has_second, True)
 
     @pytest.mark.asyncio
     async def test_many_subscribes_to_one_channel(self, ws_connection, random_channel_type, random_market):

@@ -19,3 +19,7 @@ class MessageFunctions:
         for key in keys:
             data = data.get(key, {})
         return data
+
+    @staticmethod
+    def has_field_in_msgs(msgs, value, *keys):
+        return any(MessageFunctions.get_field(msg, *keys) == value for msg in msgs)
